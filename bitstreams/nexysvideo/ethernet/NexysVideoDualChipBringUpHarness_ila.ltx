@@ -1,0 +1,454 @@
+{
+    "ltx_root": {
+        "version": 4,
+        "minor": 0,
+        "ltx_data": [
+            {
+                "name": "EDA_PROBESET",
+                "active": true,
+                "debug_cores": [
+                    {
+                        "type": "XSDB_V3",
+                        "name": "dbg_hub",
+                        "spec": "labtools_xsdbm_v3",
+                        "clk_input_freq_hz": "125000003"
+                    },
+                    {
+                        "type": "ILA_V3",
+                        "name": "UDPTSIStreamMuxShim/udp_tsi_ila",
+                        "spec": "labtools_ila_v6",
+                        "ipName": "ila",
+                        "core_location": {
+                            "user_chain": 1,
+                            "slave_index": 0,
+                            "bscan_switch_index": 0
+                        },
+                        "uuid": "FEA6470091AA5FBF92B9D5E008689FA8",
+                        "pins": [
+                            {
+                                "name": "probe0",
+                                "id": 0,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 3,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "UDPTSIStreamMuxShim/io_phyRgmii_rxd",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/io_phyRgmii_rxd[3]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/io_phyRgmii_rxd[2]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/io_phyRgmii_rxd[1]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/io_phyRgmii_rxd[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe1",
+                                "id": 1,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 1,
+                                "nets": [
+                                    {
+                                        "name": "UDPTSIStreamMuxShim/io_phyRgmii_rx_ctl",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe2",
+                                "id": 2,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 2,
+                                "nets": [
+                                    {
+                                        "name": "UDPTSIStreamMuxShim/io_phyRgmii_rxc",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe3",
+                                "id": 3,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 67,
+                                "portIndex": 3,
+                                "nets": [
+                                    {
+                                        "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[67]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[66]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[65]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[64]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[63]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[62]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[61]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[60]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[59]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[58]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[57]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[56]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[55]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[54]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[53]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[52]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[51]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[50]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[49]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[48]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[47]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[46]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[45]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[44]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[43]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[42]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[41]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[40]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[39]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[38]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[37]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[36]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[35]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[34]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[33]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[32]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[31]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[30]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[29]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[28]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[27]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[26]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[25]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[24]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[23]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[22]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[21]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[20]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[19]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[18]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[17]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[16]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[15]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[14]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[13]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[12]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[11]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[10]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[9]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[8]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[7]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[6]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[5]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[4]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[3]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[2]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[1]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_in[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe4",
+                                "id": 4,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 33,
+                                "portIndex": 4,
+                                "nets": [
+                                    {
+                                        "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[33]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[32]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[31]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[30]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[29]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[28]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[27]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[26]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[25]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[24]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[23]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[22]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[21]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[20]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[19]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[18]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[17]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[16]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[15]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[14]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[13]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[12]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[11]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[10]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[9]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[8]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[7]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[6]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[5]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[4]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[3]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[2]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[1]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/ila_chip0_serial_out[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe5",
+                                "id": 5,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 5,
+                                "nets": [
+                                    {
+                                        "name": "UDPTSIStreamMuxShim/io_select",
+                                        "isBus": false
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

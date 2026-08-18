@@ -1,0 +1,24 @@
+# Ignore everything by default.
+*
+
+# Keep this allowlist maintainable.
+!/.gitignore
+
+# Keep README files anywhere in the workspace. Directories must remain
+# traversable for Git to discover README files inside otherwise ignored trees.
+!*/
+!**/*README*
+
+# Keep the project source and asset trees.
+!/arduino/**
+!/bitstreams/**
+!/img/**
+!/scripts/**
+!/sw/**
+
+# Model artifacts are large/generated and remain local only.
+/sw/models/
+
+# Nested repositories are managed independently.
+/pyuartsi/
+/zephyr-chipyard-sw/

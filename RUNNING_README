@@ -1,0 +1,9 @@
+Note: install kodiak branch of pyuarttsi  
+
+Always reprogram FPGA if behavior unpredictable (based upon NexysVideo; currently performed every run)
+run new_startup script with arg 100 (for 100Mbps; stable) TWICE. First time with fail. Rerun
+Run program with '--credited 8' (8 is current maximum)
+
+
+for legacy FESVR with UART device specify htif-devices:
+python udp_tsi_host.py --credited 8  run ../sw/spectformer/jun_3/zephyr_tiny_kodiak_no_opu.elf --htif-devices

@@ -1,0 +1,3863 @@
+
+opu-sq-gemm.riscv:     file format elf64-littleriscv
+
+
+Disassembly of section .text.init:
+
+0000000080000000 <_start>:
+#endif
+
+  .section ".text.init"
+  .globl _start
+_start:
+  li  x1, 0
+    80000000:	4081                	li	ra,0
+  li  x2, 0
+    80000002:	4101                	li	sp,0
+  li  x3, 0
+    80000004:	4181                	li	gp,0
+  li  x4, 0
+    80000006:	4201                	li	tp,0
+  li  x5, 0
+    80000008:	4281                	li	t0,0
+  li  x6, 0
+    8000000a:	4301                	li	t1,0
+  li  x7, 0
+    8000000c:	4381                	li	t2,0
+  li  x8, 0
+    8000000e:	4401                	li	s0,0
+  li  x9, 0
+    80000010:	4481                	li	s1,0
+  li  x10,0
+    80000012:	4501                	li	a0,0
+  li  x11,0
+    80000014:	4581                	li	a1,0
+  li  x12,0
+    80000016:	4601                	li	a2,0
+  li  x13,0
+    80000018:	4681                	li	a3,0
+  li  x14,0
+    8000001a:	4701                	li	a4,0
+  li  x15,0
+    8000001c:	4781                	li	a5,0
+  li  x16,0
+    8000001e:	4801                	li	a6,0
+  li  x17,0
+    80000020:	4881                	li	a7,0
+  li  x18,0
+    80000022:	4901                	li	s2,0
+  li  x19,0
+    80000024:	4981                	li	s3,0
+  li  x20,0
+    80000026:	4a01                	li	s4,0
+  li  x21,0
+    80000028:	4a81                	li	s5,0
+  li  x22,0
+    8000002a:	4b01                	li	s6,0
+  li  x23,0
+    8000002c:	4b81                	li	s7,0
+  li  x24,0
+    8000002e:	4c01                	li	s8,0
+  li  x25,0
+    80000030:	4c81                	li	s9,0
+  li  x26,0
+    80000032:	4d01                	li	s10,0
+  li  x27,0
+    80000034:	4d81                	li	s11,0
+  li  x28,0
+    80000036:	4e01                	li	t3,0
+  li  x29,0
+    80000038:	4e81                	li	t4,0
+  li  x30,0
+    8000003a:	4f01                	li	t5,0
+  li  x31,0
+    8000003c:	4f81                	li	t6,0
+
+  # enable FPU, vector, and accelerator if present
+  li t0, MSTATUS_FS | MSTATUS_XS | MSTATUS_VS
+    8000003e:	62f9                	lui	t0,0x1e
+    80000040:	6002829b          	addiw	t0,t0,1536 # 1e600 <buflen.1+0x1e5c0>
+  csrs mstatus, t0
+    80000044:	3002a073          	csrs	mstatus,t0
+
+  # make sure XLEN agrees with compilation choice
+  li t0, 1
+    80000048:	4285                	li	t0,1
+  slli t0, t0, 31
+    8000004a:	02fe                	slli	t0,t0,0x1f
+#if __riscv_xlen == 64
+  bgez t0, 1f
+    8000004c:	0002d863          	bgez	t0,8000005c <_start+0x5c>
+#else
+  bltz t0, 1f
+#endif
+2:
+  li a0, 1
+    80000050:	4505                	li	a0,1
+  sw a0, tohost, t0
+    80000052:	00001297          	auipc	t0,0x1
+    80000056:	faa2a723          	sw	a0,-82(t0) # 80001000 <tohost>
+  j 2b
+    8000005a:	bfdd                	j	80000050 <_start+0x50>
+1:
+
+#ifdef __riscv_flen
+  # initialize FPU if we have one
+  la t0, 1f
+    8000005c:	00000297          	auipc	t0,0x0
+    80000060:	09028293          	addi	t0,t0,144 # 800000ec <_start+0xec>
+  csrw mtvec, t0
+    80000064:	30529073          	csrw	mtvec,t0
+
+  fssr    x0
+    80000068:	00301073          	fscsr	zero
+  fmv.s.x f0, x0
+    8000006c:	f0000053          	fmv.w.x	ft0,zero
+  fmv.s.x f1, x0
+    80000070:	f00000d3          	fmv.w.x	ft1,zero
+  fmv.s.x f2, x0
+    80000074:	f0000153          	fmv.w.x	ft2,zero
+  fmv.s.x f3, x0
+    80000078:	f00001d3          	fmv.w.x	ft3,zero
+  fmv.s.x f4, x0
+    8000007c:	f0000253          	fmv.w.x	ft4,zero
+  fmv.s.x f5, x0
+    80000080:	f00002d3          	fmv.w.x	ft5,zero
+  fmv.s.x f6, x0
+    80000084:	f0000353          	fmv.w.x	ft6,zero
+  fmv.s.x f7, x0
+    80000088:	f00003d3          	fmv.w.x	ft7,zero
+  fmv.s.x f8, x0
+    8000008c:	f0000453          	fmv.w.x	fs0,zero
+  fmv.s.x f9, x0
+    80000090:	f00004d3          	fmv.w.x	fs1,zero
+  fmv.s.x f10,x0
+    80000094:	f0000553          	fmv.w.x	fa0,zero
+  fmv.s.x f11,x0
+    80000098:	f00005d3          	fmv.w.x	fa1,zero
+  fmv.s.x f12,x0
+    8000009c:	f0000653          	fmv.w.x	fa2,zero
+  fmv.s.x f13,x0
+    800000a0:	f00006d3          	fmv.w.x	fa3,zero
+  fmv.s.x f14,x0
+    800000a4:	f0000753          	fmv.w.x	fa4,zero
+  fmv.s.x f15,x0
+    800000a8:	f00007d3          	fmv.w.x	fa5,zero
+  fmv.s.x f16,x0
+    800000ac:	f0000853          	fmv.w.x	fa6,zero
+  fmv.s.x f17,x0
+    800000b0:	f00008d3          	fmv.w.x	fa7,zero
+  fmv.s.x f18,x0
+    800000b4:	f0000953          	fmv.w.x	fs2,zero
+  fmv.s.x f19,x0
+    800000b8:	f00009d3          	fmv.w.x	fs3,zero
+  fmv.s.x f20,x0
+    800000bc:	f0000a53          	fmv.w.x	fs4,zero
+  fmv.s.x f21,x0
+    800000c0:	f0000ad3          	fmv.w.x	fs5,zero
+  fmv.s.x f22,x0
+    800000c4:	f0000b53          	fmv.w.x	fs6,zero
+  fmv.s.x f23,x0
+    800000c8:	f0000bd3          	fmv.w.x	fs7,zero
+  fmv.s.x f24,x0
+    800000cc:	f0000c53          	fmv.w.x	fs8,zero
+  fmv.s.x f25,x0
+    800000d0:	f0000cd3          	fmv.w.x	fs9,zero
+  fmv.s.x f26,x0
+    800000d4:	f0000d53          	fmv.w.x	fs10,zero
+  fmv.s.x f27,x0
+    800000d8:	f0000dd3          	fmv.w.x	fs11,zero
+  fmv.s.x f28,x0
+    800000dc:	f0000e53          	fmv.w.x	ft8,zero
+  fmv.s.x f29,x0
+    800000e0:	f0000ed3          	fmv.w.x	ft9,zero
+  fmv.s.x f30,x0
+    800000e4:	f0000f53          	fmv.w.x	ft10,zero
+  fmv.s.x f31,x0
+    800000e8:	f0000fd3          	fmv.w.x	ft11,zero
+1:
+#endif
+
+  # initialize trap vector
+  la t0, trap_entry
+    800000ec:	00000297          	auipc	t0,0x0
+    800000f0:	03828293          	addi	t0,t0,56 # 80000124 <trap_entry>
+  csrw mtvec, t0
+    800000f4:	30529073          	csrw	mtvec,t0
+
+  # initialize global pointer
+.option push
+.option norelax
+  la gp, __global_pointer$
+    800000f8:	00004197          	auipc	gp,0x4
+    800000fc:	08018193          	addi	gp,gp,128 # 80004178 <__global_pointer$>
+.option pop
+
+  la  tp, _end + 63
+    80000100:	88718213          	addi	tp,gp,-1913 # 800039ff <_end+0x3f>
+  and tp, tp, -64
+    80000104:	fc027213          	andi	tp,tp,-64
+
+  # get core id
+  csrr a0, mhartid
+    80000108:	f1402573          	csrr	a0,mhartid
+  # for now, assume only 1 core
+  li a1, 1
+    8000010c:	4585                	li	a1,1
+1:bgeu a0, a1, 1b
+    8000010e:	00b57063          	bgeu	a0,a1,8000010e <_start+0x10e>
+
+  # give each core 128KB of stack + TLS
+#define STKSHIFT 17
+  add sp, a0, 1
+    80000112:	00150113          	addi	sp,a0,1
+  sll sp, sp, STKSHIFT
+    80000116:	0146                	slli	sp,sp,0x11
+  add sp, sp, tp
+    80000118:	9112                	add	sp,sp,tp
+  sll a2, a0, STKSHIFT
+    8000011a:	01151613          	slli	a2,a0,0x11
+  add tp, tp, a2
+    8000011e:	9232                	add	tp,tp,a2
+
+  j _init
+    80000120:	1490206f          	j	80002a68 <_init>
+
+0000000080000124 <trap_entry>:
+
+  .align 2
+trap_entry:
+  addi sp, sp, -272
+    80000124:	716d                	addi	sp,sp,-272
+
+  SREG x1, 1*REGBYTES(sp)
+    80000126:	e406                	sd	ra,8(sp)
+  SREG x2, 2*REGBYTES(sp)
+    80000128:	e80a                	sd	sp,16(sp)
+  SREG x3, 3*REGBYTES(sp)
+    8000012a:	ec0e                	sd	gp,24(sp)
+  SREG x4, 4*REGBYTES(sp)
+    8000012c:	f012                	sd	tp,32(sp)
+  SREG x5, 5*REGBYTES(sp)
+    8000012e:	f416                	sd	t0,40(sp)
+  SREG x6, 6*REGBYTES(sp)
+    80000130:	f81a                	sd	t1,48(sp)
+  SREG x7, 7*REGBYTES(sp)
+    80000132:	fc1e                	sd	t2,56(sp)
+  SREG x8, 8*REGBYTES(sp)
+    80000134:	e0a2                	sd	s0,64(sp)
+  SREG x9, 9*REGBYTES(sp)
+    80000136:	e4a6                	sd	s1,72(sp)
+  SREG x10, 10*REGBYTES(sp)
+    80000138:	e8aa                	sd	a0,80(sp)
+  SREG x11, 11*REGBYTES(sp)
+    8000013a:	ecae                	sd	a1,88(sp)
+  SREG x12, 12*REGBYTES(sp)
+    8000013c:	f0b2                	sd	a2,96(sp)
+  SREG x13, 13*REGBYTES(sp)
+    8000013e:	f4b6                	sd	a3,104(sp)
+  SREG x14, 14*REGBYTES(sp)
+    80000140:	f8ba                	sd	a4,112(sp)
+  SREG x15, 15*REGBYTES(sp)
+    80000142:	fcbe                	sd	a5,120(sp)
+  SREG x16, 16*REGBYTES(sp)
+    80000144:	e142                	sd	a6,128(sp)
+  SREG x17, 17*REGBYTES(sp)
+    80000146:	e546                	sd	a7,136(sp)
+  SREG x18, 18*REGBYTES(sp)
+    80000148:	e94a                	sd	s2,144(sp)
+  SREG x19, 19*REGBYTES(sp)
+    8000014a:	ed4e                	sd	s3,152(sp)
+  SREG x20, 20*REGBYTES(sp)
+    8000014c:	f152                	sd	s4,160(sp)
+  SREG x21, 21*REGBYTES(sp)
+    8000014e:	f556                	sd	s5,168(sp)
+  SREG x22, 22*REGBYTES(sp)
+    80000150:	f95a                	sd	s6,176(sp)
+  SREG x23, 23*REGBYTES(sp)
+    80000152:	fd5e                	sd	s7,184(sp)
+  SREG x24, 24*REGBYTES(sp)
+    80000154:	e1e2                	sd	s8,192(sp)
+  SREG x25, 25*REGBYTES(sp)
+    80000156:	e5e6                	sd	s9,200(sp)
+  SREG x26, 26*REGBYTES(sp)
+    80000158:	e9ea                	sd	s10,208(sp)
+  SREG x27, 27*REGBYTES(sp)
+    8000015a:	edee                	sd	s11,216(sp)
+  SREG x28, 28*REGBYTES(sp)
+    8000015c:	f1f2                	sd	t3,224(sp)
+  SREG x29, 29*REGBYTES(sp)
+    8000015e:	f5f6                	sd	t4,232(sp)
+  SREG x30, 30*REGBYTES(sp)
+    80000160:	f9fa                	sd	t5,240(sp)
+  SREG x31, 31*REGBYTES(sp)
+    80000162:	fdfe                	sd	t6,248(sp)
+
+  csrr a0, mcause
+    80000164:	34202573          	csrr	a0,mcause
+  csrr a1, mepc
+    80000168:	341025f3          	csrr	a1,mepc
+  mv a2, sp
+    8000016c:	860a                	mv	a2,sp
+  jal handle_trap
+    8000016e:	6c2020ef          	jal	80002830 <handle_trap>
+  csrw mepc, a0
+    80000172:	34151073          	csrw	mepc,a0
+
+  # Remain in M-mode after eret
+  li t0, MSTATUS_MPP
+    80000176:	6289                	lui	t0,0x2
+    80000178:	8002829b          	addiw	t0,t0,-2048 # 1800 <buflen.1+0x17c0>
+  csrs mstatus, t0
+    8000017c:	3002a073          	csrs	mstatus,t0
+
+  LREG x1, 1*REGBYTES(sp)
+    80000180:	60a2                	ld	ra,8(sp)
+  LREG x2, 2*REGBYTES(sp)
+    80000182:	6142                	ld	sp,16(sp)
+  LREG x3, 3*REGBYTES(sp)
+    80000184:	61e2                	ld	gp,24(sp)
+  LREG x4, 4*REGBYTES(sp)
+    80000186:	7202                	ld	tp,32(sp)
+  LREG x5, 5*REGBYTES(sp)
+    80000188:	72a2                	ld	t0,40(sp)
+  LREG x6, 6*REGBYTES(sp)
+    8000018a:	7342                	ld	t1,48(sp)
+  LREG x7, 7*REGBYTES(sp)
+    8000018c:	73e2                	ld	t2,56(sp)
+  LREG x8, 8*REGBYTES(sp)
+    8000018e:	6406                	ld	s0,64(sp)
+  LREG x9, 9*REGBYTES(sp)
+    80000190:	64a6                	ld	s1,72(sp)
+  LREG x10, 10*REGBYTES(sp)
+    80000192:	6546                	ld	a0,80(sp)
+  LREG x11, 11*REGBYTES(sp)
+    80000194:	65e6                	ld	a1,88(sp)
+  LREG x12, 12*REGBYTES(sp)
+    80000196:	7606                	ld	a2,96(sp)
+  LREG x13, 13*REGBYTES(sp)
+    80000198:	76a6                	ld	a3,104(sp)
+  LREG x14, 14*REGBYTES(sp)
+    8000019a:	7746                	ld	a4,112(sp)
+  LREG x15, 15*REGBYTES(sp)
+    8000019c:	77e6                	ld	a5,120(sp)
+  LREG x16, 16*REGBYTES(sp)
+    8000019e:	680a                	ld	a6,128(sp)
+  LREG x17, 17*REGBYTES(sp)
+    800001a0:	68aa                	ld	a7,136(sp)
+  LREG x18, 18*REGBYTES(sp)
+    800001a2:	694a                	ld	s2,144(sp)
+  LREG x19, 19*REGBYTES(sp)
+    800001a4:	69ea                	ld	s3,152(sp)
+  LREG x20, 20*REGBYTES(sp)
+    800001a6:	7a0a                	ld	s4,160(sp)
+  LREG x21, 21*REGBYTES(sp)
+    800001a8:	7aaa                	ld	s5,168(sp)
+  LREG x22, 22*REGBYTES(sp)
+    800001aa:	7b4a                	ld	s6,176(sp)
+  LREG x23, 23*REGBYTES(sp)
+    800001ac:	7bea                	ld	s7,184(sp)
+  LREG x24, 24*REGBYTES(sp)
+    800001ae:	6c0e                	ld	s8,192(sp)
+  LREG x25, 25*REGBYTES(sp)
+    800001b0:	6cae                	ld	s9,200(sp)
+  LREG x26, 26*REGBYTES(sp)
+    800001b2:	6d4e                	ld	s10,208(sp)
+  LREG x27, 27*REGBYTES(sp)
+    800001b4:	6dee                	ld	s11,216(sp)
+  LREG x28, 28*REGBYTES(sp)
+    800001b6:	7e0e                	ld	t3,224(sp)
+  LREG x29, 29*REGBYTES(sp)
+    800001b8:	7eae                	ld	t4,232(sp)
+  LREG x30, 30*REGBYTES(sp)
+    800001ba:	7f4e                	ld	t5,240(sp)
+  LREG x31, 31*REGBYTES(sp)
+    800001bc:	7fee                	ld	t6,248(sp)
+
+  addi sp, sp, 272
+    800001be:	6151                	addi	sp,sp,272
+  mret
+    800001c0:	30200073          	mret
+    800001c4:	0000                	unimp
+
+Disassembly of section .text:
+
+0000000080002000 <i8_mm_scalar>:
+#ifndef STR
+#define STR(x) STR1(x)
+#endif
+
+void i8_mm_scalar(int32_t* c_in, int32_t* c_out, int8_t* at, int8_t* b, size_t M, size_t N, size_t K) {
+    for (size_t i = 0; i < M; i++) {
+    80002000:	cf25                	beqz	a4,80002078 <i8_mm_scalar+0x78>
+void i8_mm_scalar(int32_t* c_in, int32_t* c_out, int8_t* at, int8_t* b, size_t M, size_t N, size_t K) {
+    80002002:	1101                	addi	sp,sp,-32
+    80002004:	ec22                	sd	s0,24(sp)
+    80002006:	e826                	sd	s1,16(sp)
+    80002008:	e44a                	sd	s2,8(sp)
+    8000200a:	8e3a                	mv	t3,a4
+    8000200c:	82b6                	mv	t0,a3
+    8000200e:	88be                	mv	a7,a5
+    80002010:	8342                	mv	t1,a6
+    80002012:	8fb2                	mv	t6,a2
+    80002014:	00279913          	slli	s2,a5,0x2
+    80002018:	842a                	mv	s0,a0
+    8000201a:	83ae                	mv	t2,a1
+    for (size_t i = 0; i < M; i++) {
+    8000201c:	4481                	li	s1,0
+      for (size_t j = 0; j < N; j++) {
+    8000201e:	881e                	mv	a6,t2
+    80002020:	8f22                	mv	t5,s0
+    80002022:	4e81                	li	t4,0
+    80002024:	02088f63          	beqz	a7,80002062 <i8_mm_scalar+0x62>
+        c_out[i*N+j] = c_in[i*N+j];
+    80002028:	000f2783          	lw	a5,0(t5)
+    8000202c:	01d285b3          	add	a1,t0,t4
+        for (size_t k = 0; k < K; k++) {
+    80002030:	867e                	mv	a2,t6
+        c_out[i*N+j] = c_in[i*N+j];
+    80002032:	00f82023          	sw	a5,0(a6)
+        for (size_t k = 0; k < K; k++) {
+    80002036:	4681                	li	a3,0
+    80002038:	02030063          	beqz	t1,80002058 <i8_mm_scalar+0x58>
+          c_out[i*N+j] += at[k*M+i] * b[k*N+j];
+    8000203c:	00060703          	lb	a4,0(a2)
+    80002040:	00058503          	lb	a0,0(a1)
+        for (size_t k = 0; k < K; k++) {
+    80002044:	0685                	addi	a3,a3,1
+    80002046:	9672                	add	a2,a2,t3
+          c_out[i*N+j] += at[k*M+i] * b[k*N+j];
+    80002048:	02a7073b          	mulw	a4,a4,a0
+        for (size_t k = 0; k < K; k++) {
+    8000204c:	95c6                	add	a1,a1,a7
+          c_out[i*N+j] += at[k*M+i] * b[k*N+j];
+    8000204e:	9fb9                	addw	a5,a5,a4
+    80002050:	00f82023          	sw	a5,0(a6)
+        for (size_t k = 0; k < K; k++) {
+    80002054:	fed314e3          	bne	t1,a3,8000203c <i8_mm_scalar+0x3c>
+      for (size_t j = 0; j < N; j++) {
+    80002058:	0e85                	addi	t4,t4,1
+    8000205a:	0f11                	addi	t5,t5,4
+    8000205c:	0811                	addi	a6,a6,4
+    8000205e:	fdd895e3          	bne	a7,t4,80002028 <i8_mm_scalar+0x28>
+    for (size_t i = 0; i < M; i++) {
+    80002062:	0485                	addi	s1,s1,1
+    80002064:	0f85                	addi	t6,t6,1
+    80002066:	944a                	add	s0,s0,s2
+    80002068:	93ca                	add	t2,t2,s2
+    8000206a:	fa9e1ae3          	bne	t3,s1,8000201e <i8_mm_scalar+0x1e>
+        }
+      }
+    }
+  }
+    8000206e:	6462                	ld	s0,24(sp)
+    80002070:	64c2                	ld	s1,16(sp)
+    80002072:	6922                	ld	s2,8(sp)
+    80002074:	6105                	addi	sp,sp,32
+    80002076:	8082                	ret
+    80002078:	8082                	ret
+
+000000008000207a <i32_load_c>:
+
+void i32_load_c(int* c, size_t ml, size_t N) {
+  for (size_t r = 0; r < ml; r++) {
+    8000207a:	c999                	beqz	a1,80002090 <i32_load_c+0x16>
+    8000207c:	060a                	slli	a2,a2,0x2
+    8000207e:	4781                	li	a5,0
+    asm volatile("vle32.v v0, (%0)" : : "r"(&c[r*N]));
+    80002080:	02056007          	vle32.v	v0,(a0)
+    VMV_RV(m1, r, v0); // move v0 into row r of m1
+    80002084:	aa07e0d7          	.insn	4, 0xaa07e0d7
+  for (size_t r = 0; r < ml; r++) {
+    80002088:	0785                	addi	a5,a5,1
+    8000208a:	9532                	add	a0,a0,a2
+    8000208c:	fef59ae3          	bne	a1,a5,80002080 <i32_load_c+0x6>
+  }
+}
+    80002090:	8082                	ret
+
+0000000080002092 <i32_store_c>:
+
+void i32_store_c(int* c, size_t ml, size_t N) {
+  for (size_t r = 0; r < ml; r++) {
+    80002092:	c999                	beqz	a1,800020a8 <i32_store_c+0x16>
+    80002094:	060a                	slli	a2,a2,0x2
+    80002096:	4781                	li	a5,0
+    VMV_VR(v0, r, m1); // move row r of m1 into v0
+    80002098:	ba17e057          	.insn	4, 0xba17e057
+    asm volatile("vse32.v v0, (%0)" : : "r"(&c[r*N]));
+    8000209c:	02056027          	vse32.v	v0,(a0)
+  for (size_t r = 0; r < ml; r++) {
+    800020a0:	0785                	addi	a5,a5,1
+    800020a2:	9532                	add	a0,a0,a2
+    800020a4:	fef59ae3          	bne	a1,a5,80002098 <i32_store_c+0x6>
+  }
+}
+    800020a8:	8082                	ret
+
+00000000800020aa <i8_loop_k_general>:
+
+void i8_loop_k_general(int8_t* at, int8_t* b, size_t M, size_t N, size_t K, size_t ml, size_t vl) {
+    for (size_t k = 0; k < K; k++) {
+    800020aa:	c30d                	beqz	a4,800020cc <i8_loop_k_general+0x22>
+    800020ac:	4881                	li	a7,0
+        asm volatile("vsetvli zero, %0, e8, m1, ta, ma" : : "r"(ml));
+    800020ae:	0c07f057          	vsetvli	zero,a5,e8,m1,ta,ma
+        asm volatile("vle8.v v0, (%0)" : : "r"(&at[k*M]));
+    800020b2:	02050007          	vle8.v	v0,(a0)
+        asm volatile("vsetvli zero, %0, e8, m1, ta, ma" : : "r"(vl));
+    800020b6:	0c087057          	vsetvli	zero,a6,e8,m1,ta,ma
+        asm volatile("vle8.v v8, (%0)" : : "r"(&b[k*N]));
+    800020ba:	02058407          	vle8.v	v8,(a1)
+        VOPACC(m1, v8, v0);
+    800020be:	a28020d7          	.insn	4, 0xa28020d7
+    for (size_t k = 0; k < K; k++) {
+    800020c2:	0885                	addi	a7,a7,1
+    800020c4:	9532                	add	a0,a0,a2
+    800020c6:	95b6                	add	a1,a1,a3
+    800020c8:	ff1713e3          	bne	a4,a7,800020ae <i8_loop_k_general+0x4>
+        // vopacc md=m1, vs2=v0, vs1=v8
+    }
+}
+    800020cc:	8082                	ret
+
+00000000800020ce <i8_loop_k_square>:
+  
+void i8_loop_k_square(int8_t* at, int8_t* b, size_t M, size_t N, size_t K) {
+  size_t k;
+  for (k = 0; k+4 <= K; k+=4) {
+    800020ce:	478d                	li	a5,3
+    800020d0:	04e7f663          	bgeu	a5,a4,8000211c <i8_loop_k_square+0x4e>
+    800020d4:	4791                	li	a5,4
+    asm volatile("vle8.v v4, (%0)" : : "r"(&at[k*M]));
+    800020d6:	02050207          	vle8.v	v4,(a0)
+    asm volatile("vle8.v v16, (%0)" : : "r"(&b[k*N]));
+    800020da:	02058807          	vle8.v	v16,(a1)
+    VOPACC(m1, v16, v4);
+    800020de:	a30220d7          	.insn	4, 0xa30220d7
+
+    asm volatile("vle8.v v5, (%0)" : : "r"(&at[(k+1)*M]));
+    800020e2:	9532                	add	a0,a0,a2
+    800020e4:	02050287          	vle8.v	v5,(a0)
+    asm volatile("vle8.v v17, (%0)" : : "r"(&b[(k+1)*N]));
+    800020e8:	95b6                	add	a1,a1,a3
+    800020ea:	02058887          	vle8.v	v17,(a1)
+    VOPACC(m1, v17, v5);
+    800020ee:	a312a0d7          	.insn	4, 0xa312a0d7
+
+    asm volatile("vle8.v v6, (%0)" : : "r"(&at[(k+2)*M]));
+    800020f2:	9532                	add	a0,a0,a2
+    800020f4:	02050307          	vle8.v	v6,(a0)
+    asm volatile("vle8.v v18, (%0)" : : "r"(&b[(k+2)*N]));
+    800020f8:	95b6                	add	a1,a1,a3
+    800020fa:	02058907          	vle8.v	v18,(a1)
+    VOPACC(m1, v18, v6);
+    800020fe:	a32320d7          	.insn	4, 0xa32320d7
+
+    asm volatile("vle8.v v7, (%0)" : : "r"(&at[(k+3)*M]));
+    80002102:	9532                	add	a0,a0,a2
+    80002104:	02050387          	vle8.v	v7,(a0)
+    asm volatile("vle8.v v19, (%0)" : : "r"(&b[(k+3)*N]));
+    80002108:	95b6                	add	a1,a1,a3
+    8000210a:	02058987          	vle8.v	v19,(a1)
+    VOPACC(m1, v19, v7);
+    8000210e:	a333a0d7          	.insn	4, 0xa333a0d7
+  for (k = 0; k+4 <= K; k+=4) {
+    80002112:	0791                	addi	a5,a5,4
+    80002114:	9532                	add	a0,a0,a2
+    80002116:	95b6                	add	a1,a1,a3
+    80002118:	faf77fe3          	bgeu	a4,a5,800020d6 <i8_loop_k_square+0x8>
+//   asm volatile("vle8.v v0, (%0)" : : "r"(&at[k*M]));
+//   asm volatile("vle8.v v8, (%0)" : : "r"(&b[k*N]));
+//   VOPACC(m1, v8, v0);
+//   // vopacc md=m1, vs2=v0, vs1=v8
+// }
+}
+    8000211c:	8082                	ret
+
+000000008000211e <i8_mm_bme_square>:
+
+void i8_mm_bme_square(int32_t* c_in, int32_t* c_out, int8_t* at, int8_t* b, size_t M, size_t N, size_t K) {
+    8000211e:	7135                	addi	sp,sp,-160
+    80002120:	e526                	sd	s1,136(sp)
+    80002122:	e14a                	sd	s2,128(sp)
+    80002124:	fcce                	sd	s3,120(sp)
+    80002126:	f0da                	sd	s6,96(sp)
+    80002128:	e8e2                	sd	s8,80(sp)
+    8000212a:	fc6e                	sd	s11,56(sp)
+    8000212c:	ed06                	sd	ra,152(sp)
+    8000212e:	e922                	sd	s0,144(sp)
+    80002130:	84aa                	mv	s1,a0
+    80002132:	892e                	mv	s2,a1
+    80002134:	f032                	sd	a2,32(sp)
+    80002136:	89b6                	mv	s3,a3
+    80002138:	8c3a                	mv	s8,a4
+    8000213a:	8dbe                	mv	s11,a5
+    8000213c:	8b42                	mv	s6,a6
+  size_t vlenb ;
+  asm volatile("vsetvli %0, zero, e8, m1, ta, ma" : "=r"(vlenb));
+    8000213e:	0c007457          	vsetvli	s0,zero,e8,m1,ta,ma
+  size_t mlmax = vlenb;
+
+  size_t vl;
+  size_t i = 0;
+  while (i + mlmax <= M) {
+    80002142:	2a876663          	bltu	a4,s0,800023ee <i8_mm_bme_square+0x2d0>
+    80002146:	02f407b3          	mul	a5,s0,a5
+    8000214a:	ecde                	sd	s7,88(sp)
+    8000214c:	e0ea                	sd	s10,64(sp)
+    8000214e:	f8d2                	sd	s4,112(sp)
+    80002150:	f4d6                	sd	s5,104(sp)
+    80002152:	e4e6                	sd	s9,72(sp)
+    80002154:	00241b93          	slli	s7,s0,0x2
+    80002158:	002d9d13          	slli	s10,s11,0x2
+    8000215c:	e422                	sd	s0,8(sp)
+    8000215e:	e802                	sd	zero,16(sp)
+    80002160:	f43e                	sd	a5,40(sp)
+    80002162:	7782                	ld	a5,32(sp)
+    80002164:	e03e                	sd	a5,0(sp)
+    80002166:	408687b3          	sub	a5,a3,s0
+    8000216a:	ec3e                	sd	a5,24(sp)
+    size_t j = 0;
+    8000216c:	4a81                	li	s5,0
+
+    while (j + mlmax <= N) {
+    8000216e:	068de763          	bltu	s11,s0,800021dc <i8_mm_bme_square+0xbe>
+    80002172:	67c2                	ld	a5,16(sp)
+      asm volatile("vsetvli zero, %0, e32, m4, ta, ma" : : "r"(mlmax));
+      i32_load_c(&c_in[(i*N)+j], mlmax, N);
+      asm volatile("vsetvli zero, %0, e8, m1, ta, ma" : : "r"(mlmax));
+      i8_loop_k_square(&at[i], &b[j], M, N, K);
+    80002174:	8aa2                	mv	s5,s0
+    80002176:	00279313          	slli	t1,a5,0x2
+    8000217a:	00690cb3          	add	s9,s2,t1
+    8000217e:	00648a33          	add	s4,s1,t1
+      asm volatile("vsetvli zero, %0, e32, m4, ta, ma" : : "r"(mlmax));
+    80002182:	0d247057          	vsetvli	zero,s0,e32,m4,ta,ma
+  for (size_t r = 0; r < ml; r++) {
+    80002186:	c819                	beqz	s0,8000219c <i8_mm_bme_square+0x7e>
+    80002188:	86d2                	mv	a3,s4
+    8000218a:	4781                	li	a5,0
+    asm volatile("vle32.v v0, (%0)" : : "r"(&c[r*N]));
+    8000218c:	0206e007          	vle32.v	v0,(a3)
+    VMV_RV(m1, r, v0); // move v0 into row r of m1
+    80002190:	aa07e0d7          	.insn	4, 0xaa07e0d7
+  for (size_t r = 0; r < ml; r++) {
+    80002194:	0785                	addi	a5,a5,1
+    80002196:	96ea                	add	a3,a3,s10
+    80002198:	fef41ae3          	bne	s0,a5,8000218c <i8_mm_bme_square+0x6e>
+      asm volatile("vsetvli zero, %0, e8, m1, ta, ma" : : "r"(mlmax));
+    8000219c:	0c047057          	vsetvli	zero,s0,e8,m1,ta,ma
+      i8_loop_k_square(&at[i], &b[j], M, N, K);
+    800021a0:	67e2                	ld	a5,24(sp)
+    800021a2:	6502                	ld	a0,0(sp)
+    800021a4:	875a                	mv	a4,s6
+    800021a6:	86ee                	mv	a3,s11
+    800021a8:	8662                	mv	a2,s8
+    800021aa:	015785b3          	add	a1,a5,s5
+    800021ae:	f21ff0ef          	jal	800020ce <i8_loop_k_square>
+      asm volatile("vsetvli zero, %0, e32, m4, ta, ma" : : "r"(mlmax));
+    800021b2:	0d247057          	vsetvli	zero,s0,e32,m4,ta,ma
+  for (size_t r = 0; r < ml; r++) {
+    800021b6:	c819                	beqz	s0,800021cc <i8_mm_bme_square+0xae>
+    800021b8:	86e6                	mv	a3,s9
+    800021ba:	4781                	li	a5,0
+    VMV_VR(v0, r, m1); // move row r of m1 into v0
+    800021bc:	ba17e057          	.insn	4, 0xba17e057
+    asm volatile("vse32.v v0, (%0)" : : "r"(&c[r*N]));
+    800021c0:	0206e027          	vse32.v	v0,(a3)
+  for (size_t r = 0; r < ml; r++) {
+    800021c4:	0785                	addi	a5,a5,1
+    800021c6:	96ea                	add	a3,a3,s10
+    800021c8:	fef41ae3          	bne	s0,a5,800021bc <i8_mm_bme_square+0x9e>
+    while (j + mlmax <= N) {
+    800021cc:	015407b3          	add	a5,s0,s5
+    800021d0:	9cde                	add	s9,s9,s7
+    800021d2:	9a5e                	add	s4,s4,s7
+    800021d4:	00fde463          	bltu	s11,a5,800021dc <i8_mm_bme_square+0xbe>
+    800021d8:	8abe                	mv	s5,a5
+    800021da:	b765                	j	80002182 <i8_mm_bme_square+0x64>
+      i32_store_c(&c_out[(i*N)+j], mlmax, N);
+      j += mlmax;
+    }
+
+    while (j < N) {
+    800021dc:	09baff63          	bgeu	s5,s11,8000227a <i8_mm_bme_square+0x15c>
+      asm volatile("vsetvli %0, %1, e32, m4, ta, ma" : "=r"(vl) : "r"(N - j));
+    800021e0:	415d8533          	sub	a0,s11,s5
+    800021e4:	0d257557          	vsetvli	a0,a0,e32,m4,ta,ma
+      i32_load_c(&c_in[(i*N)+j], mlmax, N);
+    800021e8:	67c2                	ld	a5,16(sp)
+    800021ea:	00fa8333          	add	t1,s5,a5
+  for (size_t r = 0; r < ml; r++) {
+    800021ee:	c069                	beqz	s0,800022b0 <i8_mm_bme_square+0x192>
+    800021f0:	00231593          	slli	a1,t1,0x2
+    800021f4:	00b486b3          	add	a3,s1,a1
+    800021f8:	4781                	li	a5,0
+    asm volatile("vle32.v v0, (%0)" : : "r"(&c[r*N]));
+    800021fa:	0206e007          	vle32.v	v0,(a3)
+    VMV_RV(m1, r, v0); // move v0 into row r of m1
+    800021fe:	aa07e0d7          	.insn	4, 0xaa07e0d7
+  for (size_t r = 0; r < ml; r++) {
+    80002202:	0785                	addi	a5,a5,1
+    80002204:	96ea                	add	a3,a3,s10
+    80002206:	fef41ae3          	bne	s0,a5,800021fa <i8_mm_bme_square+0xdc>
+    for (size_t k = 0; k < K; k++) {
+    8000220a:	0a0b0063          	beqz	s6,800022aa <i8_mm_bme_square+0x18c>
+  for (size_t r = 0; r < ml; r++) {
+    8000220e:	6682                	ld	a3,0(sp)
+    80002210:	015985b3          	add	a1,s3,s5
+    80002214:	4781                	li	a5,0
+        asm volatile("vsetvli zero, %0, e8, m1, ta, ma" : : "r"(ml));
+    80002216:	0c047057          	vsetvli	zero,s0,e8,m1,ta,ma
+        asm volatile("vle8.v v0, (%0)" : : "r"(&at[k*M]));
+    8000221a:	02068007          	vle8.v	v0,(a3)
+        asm volatile("vsetvli zero, %0, e8, m1, ta, ma" : : "r"(vl));
+    8000221e:	0c057057          	vsetvli	zero,a0,e8,m1,ta,ma
+        asm volatile("vle8.v v8, (%0)" : : "r"(&b[k*N]));
+    80002222:	02058407          	vle8.v	v8,(a1)
+        VOPACC(m1, v8, v0);
+    80002226:	a28020d7          	.insn	4, 0xa28020d7
+    for (size_t k = 0; k < K; k++) {
+    8000222a:	0785                	addi	a5,a5,1
+    8000222c:	96e2                	add	a3,a3,s8
+    8000222e:	95ee                	add	a1,a1,s11
+    80002230:	ff67e3e3          	bltu	a5,s6,80002216 <i8_mm_bme_square+0xf8>
+      i8_loop_k_general(&at[i], &b[j], M, N, K, mlmax, vl);
+      asm volatile("vsetvli zero, %0, e32, m4, ta, ma" : : "r"(vl));
+    80002234:	0d257057          	vsetvli	zero,a0,e32,m4,ta,ma
+  for (size_t r = 0; r < ml; r++) {
+    80002238:	cc31                	beqz	s0,80002294 <i8_mm_bme_square+0x176>
+    8000223a:	00231593          	slli	a1,t1,0x2
+    8000223e:	95ca                	add	a1,a1,s2
+    80002240:	4781                	li	a5,0
+    VMV_VR(v0, r, m1); // move row r of m1 into v0
+    80002242:	ba17e057          	.insn	4, 0xba17e057
+    asm volatile("vse32.v v0, (%0)" : : "r"(&c[r*N]));
+    80002246:	0205e027          	vse32.v	v0,(a1)
+  for (size_t r = 0; r < ml; r++) {
+    8000224a:	0785                	addi	a5,a5,1
+    8000224c:	95ea                	add	a1,a1,s10
+    8000224e:	fef41ae3          	bne	s0,a5,80002242 <i8_mm_bme_square+0x124>
+      i32_store_c(&c_out[(i*N)+j], mlmax, N);
+      j += vl;
+    80002252:	9aaa                	add	s5,s5,a0
+    while (j < N) {
+    80002254:	03baf363          	bgeu	s5,s11,8000227a <i8_mm_bme_square+0x15c>
+      asm volatile("vsetvli %0, %1, e32, m4, ta, ma" : "=r"(vl) : "r"(N - j));
+    80002258:	415d8533          	sub	a0,s11,s5
+    8000225c:	0d257557          	vsetvli	a0,a0,e32,m4,ta,ma
+      i32_load_c(&c_in[(i*N)+j], mlmax, N);
+    80002260:	67c2                	ld	a5,16(sp)
+    80002262:	01578333          	add	t1,a5,s5
+  for (size_t r = 0; r < ml; r++) {
+    80002266:	b769                	j	800021f0 <i8_mm_bme_square+0xd2>
+      asm volatile("vsetvli %0, %1, e32, m4, ta, ma" : "=r"(vl) : "r"(N - j));
+    80002268:	415d8533          	sub	a0,s11,s5
+    8000226c:	0d257557          	vsetvli	a0,a0,e32,m4,ta,ma
+      asm volatile("vsetvli zero, %0, e32, m4, ta, ma" : : "r"(vl));
+    80002270:	0d257057          	vsetvli	zero,a0,e32,m4,ta,ma
+      j += vl;
+    80002274:	9aaa                	add	s5,s5,a0
+    while (j < N) {
+    80002276:	ffbae9e3          	bltu	s5,s11,80002268 <i8_mm_bme_square+0x14a>
+  while (i + mlmax <= M) {
+    8000227a:	6702                	ld	a4,0(sp)
+    8000227c:	76a2                	ld	a3,40(sp)
+    8000227e:	67a2                	ld	a5,8(sp)
+    80002280:	9722                	add	a4,a4,s0
+    80002282:	e03a                	sd	a4,0(sp)
+    80002284:	6742                	ld	a4,16(sp)
+    80002286:	97a2                	add	a5,a5,s0
+    80002288:	9736                	add	a4,a4,a3
+    8000228a:	e83a                	sd	a4,16(sp)
+    8000228c:	02fc6563          	bltu	s8,a5,800022b6 <i8_mm_bme_square+0x198>
+    80002290:	e43e                	sd	a5,8(sp)
+    80002292:	bde9                	j	8000216c <i8_mm_bme_square+0x4e>
+      j += vl;
+    80002294:	9aaa                	add	s5,s5,a0
+    while (j < N) {
+    80002296:	ffbaf2e3          	bgeu	s5,s11,8000227a <i8_mm_bme_square+0x15c>
+      asm volatile("vsetvli %0, %1, e32, m4, ta, ma" : "=r"(vl) : "r"(N - j));
+    8000229a:	415d8533          	sub	a0,s11,s5
+    8000229e:	0d257557          	vsetvli	a0,a0,e32,m4,ta,ma
+      i32_load_c(&c_in[(i*N)+j], mlmax, N);
+    800022a2:	67c2                	ld	a5,16(sp)
+    800022a4:	00fa8333          	add	t1,s5,a5
+    for (size_t k = 0; k < K; k++) {
+    800022a8:	b79d                	j	8000220e <i8_mm_bme_square+0xf0>
+      asm volatile("vsetvli zero, %0, e32, m4, ta, ma" : : "r"(vl));
+    800022aa:	0d257057          	vsetvli	zero,a0,e32,m4,ta,ma
+  for (size_t r = 0; r < ml; r++) {
+    800022ae:	bf41                	j	8000223e <i8_mm_bme_square+0x120>
+    for (size_t k = 0; k < K; k++) {
+    800022b0:	f40b1fe3          	bnez	s6,8000220e <i8_mm_bme_square+0xf0>
+    800022b4:	bf75                	j	80002270 <i8_mm_bme_square+0x152>
+    800022b6:	7a46                	ld	s4,112(sp)
+    800022b8:	7aa6                	ld	s5,104(sp)
+    800022ba:	6be6                	ld	s7,88(sp)
+    800022bc:	6ca6                	ld	s9,72(sp)
+    800022be:	6d06                	ld	s10,64(sp)
+    }
+    i += mlmax;
+  }
+  
+  while (i < M) {
+    800022c0:	67a2                	ld	a5,8(sp)
+    800022c2:	002d9813          	slli	a6,s11,0x2
+    800022c6:	0387f063          	bgeu	a5,s8,800022e6 <i8_mm_bme_square+0x1c8>
+    size_t remaining = M - i;
+    800022ca:	67a2                	ld	a5,8(sp)
+    800022cc:	40fc0f33          	sub	t5,s8,a5
+    800022d0:	86fa                	mv	a3,t5
+    size_t ml = remaining > mlmax ? mlmax : remaining;
+    800022d2:	01e47363          	bgeu	s0,t5,800022d8 <i8_mm_bme_square+0x1ba>
+    800022d6:	86a2                	mv	a3,s0
+    800022d8:	67a2                	ld	a5,8(sp)
+
+    for (size_t j = 0; j < N;) {
+    800022da:	020d9063          	bnez	s11,800022fa <i8_mm_bme_square+0x1dc>
+
+      asm volatile("vsetvli zero, %0, e32, m4, ta, ma" : : "r"(vl));
+      i32_store_c(&c_out[(i*N)+j], ml, N);
+      j += vl;
+    }
+    i += ml;
+    800022de:	97b6                	add	a5,a5,a3
+    800022e0:	e43e                	sd	a5,8(sp)
+  while (i < M) {
+    800022e2:	ff87e4e3          	bltu	a5,s8,800022ca <i8_mm_bme_square+0x1ac>
+  }
+}
+    800022e6:	60ea                	ld	ra,152(sp)
+    800022e8:	644a                	ld	s0,144(sp)
+    800022ea:	64aa                	ld	s1,136(sp)
+    800022ec:	690a                	ld	s2,128(sp)
+    800022ee:	79e6                	ld	s3,120(sp)
+    800022f0:	7b06                	ld	s6,96(sp)
+    800022f2:	6c46                	ld	s8,80(sp)
+    800022f4:	7de2                	ld	s11,56(sp)
+    800022f6:	610d                	addi	sp,sp,160
+    800022f8:	8082                	ret
+    800022fa:	02fd8eb3          	mul	t4,s11,a5
+      asm volatile("vsetvli %0, %1, e32, m4, ta, ma" : "=r"(vl) : "r"(N - j));
+    800022fe:	0d2df8d7          	vsetvli	a7,s11,e32,m4,ta,ma
+  for (size_t r = 0; r < ml; r++) {
+    80002302:	c2e1                	beqz	a3,800023c2 <i8_mm_bme_square+0x2a4>
+    80002304:	8e76                	mv	t3,t4
+    80002306:	4301                	li	t1,0
+    80002308:	002e1593          	slli	a1,t3,0x2
+    8000230c:	00b48533          	add	a0,s1,a1
+    80002310:	4781                	li	a5,0
+    asm volatile("vle32.v v0, (%0)" : : "r"(&c[r*N]));
+    80002312:	02056007          	vle32.v	v0,(a0)
+    VMV_RV(m1, r, v0); // move v0 into row r of m1
+    80002316:	aa07e0d7          	.insn	4, 0xaa07e0d7
+  for (size_t r = 0; r < ml; r++) {
+    8000231a:	0785                	addi	a5,a5,1
+    8000231c:	9542                	add	a0,a0,a6
+    8000231e:	fed79ae3          	bne	a5,a3,80002312 <i8_mm_bme_square+0x1f4>
+    for (size_t k = 0; k < K; k++) {
+    80002322:	060b0c63          	beqz	s6,8000239a <i8_mm_bme_square+0x27c>
+    80002326:	7782                	ld	a5,32(sp)
+    80002328:	6722                	ld	a4,8(sp)
+    8000232a:	00e78fb3          	add	t6,a5,a4
+    8000232e:	857e                	mv	a0,t6
+    80002330:	006985b3          	add	a1,s3,t1
+  for (size_t r = 0; r < ml; r++) {
+    80002334:	4781                	li	a5,0
+        asm volatile("vsetvli zero, %0, e8, m1, ta, ma" : : "r"(ml));
+    80002336:	0c06f057          	vsetvli	zero,a3,e8,m1,ta,ma
+        asm volatile("vle8.v v0, (%0)" : : "r"(&at[k*M]));
+    8000233a:	02050007          	vle8.v	v0,(a0)
+        asm volatile("vsetvli zero, %0, e8, m1, ta, ma" : : "r"(vl));
+    8000233e:	0c08f057          	vsetvli	zero,a7,e8,m1,ta,ma
+        asm volatile("vle8.v v8, (%0)" : : "r"(&b[k*N]));
+    80002342:	02058407          	vle8.v	v8,(a1)
+        VOPACC(m1, v8, v0);
+    80002346:	a28020d7          	.insn	4, 0xa28020d7
+    for (size_t k = 0; k < K; k++) {
+    8000234a:	0785                	addi	a5,a5,1
+    8000234c:	9562                	add	a0,a0,s8
+    8000234e:	95ee                	add	a1,a1,s11
+    80002350:	ff67e3e3          	bltu	a5,s6,80002336 <i8_mm_bme_square+0x218>
+      asm volatile("vsetvli zero, %0, e32, m4, ta, ma" : : "r"(vl));
+    80002354:	0d28f057          	vsetvli	zero,a7,e32,m4,ta,ma
+  for (size_t r = 0; r < ml; r++) {
+    80002358:	c69d                	beqz	a3,80002386 <i8_mm_bme_square+0x268>
+    8000235a:	002e1593          	slli	a1,t3,0x2
+    8000235e:	95ca                	add	a1,a1,s2
+    80002360:	4781                	li	a5,0
+    VMV_VR(v0, r, m1); // move row r of m1 into v0
+    80002362:	ba17e057          	.insn	4, 0xba17e057
+    asm volatile("vse32.v v0, (%0)" : : "r"(&c[r*N]));
+    80002366:	0205e027          	vse32.v	v0,(a1)
+  for (size_t r = 0; r < ml; r++) {
+    8000236a:	0785                	addi	a5,a5,1
+    8000236c:	95c2                	add	a1,a1,a6
+    8000236e:	fed79ae3          	bne	a5,a3,80002362 <i8_mm_bme_square+0x244>
+      j += vl;
+    80002372:	9346                	add	t1,t1,a7
+    for (size_t j = 0; j < N;) {
+    80002374:	03b37663          	bgeu	t1,s11,800023a0 <i8_mm_bme_square+0x282>
+      asm volatile("vsetvli %0, %1, e32, m4, ta, ma" : "=r"(vl) : "r"(N - j));
+    80002378:	406d88b3          	sub	a7,s11,t1
+    8000237c:	0d28f8d7          	vsetvli	a7,a7,e32,m4,ta,ma
+      i32_load_c(&c_in[(i*N)+j], ml, N);
+    80002380:	006e8e33          	add	t3,t4,t1
+  for (size_t r = 0; r < ml; r++) {
+    80002384:	b751                	j	80002308 <i8_mm_bme_square+0x1ea>
+      j += vl;
+    80002386:	9346                	add	t1,t1,a7
+    for (size_t j = 0; j < N;) {
+    80002388:	05b37b63          	bgeu	t1,s11,800023de <i8_mm_bme_square+0x2c0>
+      asm volatile("vsetvli %0, %1, e32, m4, ta, ma" : "=r"(vl) : "r"(N - j));
+    8000238c:	406d88b3          	sub	a7,s11,t1
+    80002390:	0d28f8d7          	vsetvli	a7,a7,e32,m4,ta,ma
+      i32_load_c(&c_in[(i*N)+j], ml, N);
+    80002394:	006e8e33          	add	t3,t4,t1
+    for (size_t k = 0; k < K; k++) {
+    80002398:	bf59                	j	8000232e <i8_mm_bme_square+0x210>
+      asm volatile("vsetvli zero, %0, e32, m4, ta, ma" : : "r"(vl));
+    8000239a:	0d28f057          	vsetvli	zero,a7,e32,m4,ta,ma
+  for (size_t r = 0; r < ml; r++) {
+    8000239e:	b7c1                	j	8000235e <i8_mm_bme_square+0x240>
+    i += ml;
+    800023a0:	67a2                	ld	a5,8(sp)
+    800023a2:	97b6                	add	a5,a5,a3
+    800023a4:	e43e                	sd	a5,8(sp)
+  while (i < M) {
+    800023a6:	f587f0e3          	bgeu	a5,s8,800022e6 <i8_mm_bme_square+0x1c8>
+    size_t remaining = M - i;
+    800023aa:	40fc0f33          	sub	t5,s8,a5
+    800023ae:	86fa                	mv	a3,t5
+    size_t ml = remaining > mlmax ? mlmax : remaining;
+    800023b0:	f5e475e3          	bgeu	s0,t5,800022fa <i8_mm_bme_square+0x1dc>
+    800023b4:	67a2                	ld	a5,8(sp)
+    800023b6:	86a2                	mv	a3,s0
+    for (size_t j = 0; j < N;) {
+    800023b8:	02fd8eb3          	mul	t4,s11,a5
+      asm volatile("vsetvli %0, %1, e32, m4, ta, ma" : "=r"(vl) : "r"(N - j));
+    800023bc:	0d2df8d7          	vsetvli	a7,s11,e32,m4,ta,ma
+  for (size_t r = 0; r < ml; r++) {
+    800023c0:	f2b1                	bnez	a3,80002304 <i8_mm_bme_square+0x1e6>
+    800023c2:	4301                	li	t1,0
+    800023c4:	8e76                	mv	t3,t4
+    for (size_t k = 0; k < K; k++) {
+    800023c6:	f60b10e3          	bnez	s6,80002326 <i8_mm_bme_square+0x208>
+    800023ca:	a029                	j	800023d4 <i8_mm_bme_square+0x2b6>
+      asm volatile("vsetvli %0, %1, e32, m4, ta, ma" : "=r"(vl) : "r"(N - j));
+    800023cc:	406d88b3          	sub	a7,s11,t1
+    800023d0:	0d28f8d7          	vsetvli	a7,a7,e32,m4,ta,ma
+      asm volatile("vsetvli zero, %0, e32, m4, ta, ma" : : "r"(vl));
+    800023d4:	0d28f057          	vsetvli	zero,a7,e32,m4,ta,ma
+      j += vl;
+    800023d8:	9346                	add	t1,t1,a7
+    for (size_t j = 0; j < N;) {
+    800023da:	ffb369e3          	bltu	t1,s11,800023cc <i8_mm_bme_square+0x2ae>
+  while (i < M) {
+    800023de:	67a2                	ld	a5,8(sp)
+    800023e0:	f187f3e3          	bgeu	a5,s8,800022e6 <i8_mm_bme_square+0x1c8>
+    size_t remaining = M - i;
+    800023e4:	86fa                	mv	a3,t5
+    size_t ml = remaining > mlmax ? mlmax : remaining;
+    800023e6:	f1e47ce3          	bgeu	s0,t5,800022fe <i8_mm_bme_square+0x1e0>
+    800023ea:	86a2                	mv	a3,s0
+    for (size_t j = 0; j < N;) {
+    800023ec:	bfc1                	j	800023bc <i8_mm_bme_square+0x29e>
+  size_t i = 0;
+    800023ee:	e402                	sd	zero,8(sp)
+    800023f0:	bdc1                	j	800022c0 <i8_mm_bme_square+0x1a2>
+
+00000000800023f2 <i32_init>:
+
+void i32_init(int* d, size_t s) {
+  for (size_t i = 0; i < s; i++) {
+    800023f2:	c981                	beqz	a1,80002402 <i32_init+0x10>
+    800023f4:	4785                	li	a5,1
+    d[i] = i + 1;
+    800023f6:	c11c                	sw	a5,0(a0)
+  for (size_t i = 0; i < s; i++) {
+    800023f8:	873e                	mv	a4,a5
+    800023fa:	0511                	addi	a0,a0,4
+    800023fc:	0785                	addi	a5,a5,1
+    800023fe:	fee59ce3          	bne	a1,a4,800023f6 <i32_init+0x4>
+  }
+}
+    80002402:	8082                	ret
+
+0000000080002404 <i8_init>:
+
+void i8_init(int8_t* d, size_t s, int8_t start) {
+    for (size_t i = 0; i < s; i++) {
+    80002404:	cd91                	beqz	a1,80002420 <i8_init+0x1c>
+      d[i] = start + i;
+    80002406:	87aa                	mv	a5,a0
+    80002408:	0ff67613          	zext.b	a2,a2
+    8000240c:	952e                	add	a0,a0,a1
+    8000240e:	40f606bb          	subw	a3,a2,a5
+    80002412:	00f6873b          	addw	a4,a3,a5
+    80002416:	00e78023          	sb	a4,0(a5)
+    for (size_t i = 0; i < s; i++) {
+    8000241a:	0785                	addi	a5,a5,1
+    8000241c:	fea79be3          	bne	a5,a0,80002412 <i8_init+0xe>
+    }
+  }
+    80002420:	8082                	ret
+
+0000000080002422 <i32_compare>:
+  
+int i32_compare(int32_t* a, int32_t* b, size_t m, size_t n) {
+    for (size_t i = 0; i < m; i++) {
+    80002422:	ca21                	beqz	a2,80002472 <i32_compare+0x50>
+    80002424:	832e                	mv	t1,a1
+    80002426:	8e32                	mv	t3,a2
+    80002428:	88b6                	mv	a7,a3
+    8000242a:	00269e93          	slli	t4,a3,0x2
+    8000242e:	4581                	li	a1,0
+      for (size_t j = 0; j < n; j++) {
+    80002430:	881a                	mv	a6,t1
+    80002432:	87aa                	mv	a5,a0
+    80002434:	4601                	li	a2,0
+    80002436:	00089663          	bnez	a7,80002442 <i32_compare+0x20>
+    8000243a:	a03d                	j	80002468 <i32_compare+0x46>
+    8000243c:	0605                	addi	a2,a2,1
+    8000243e:	02c88563          	beq	a7,a2,80002468 <i32_compare+0x46>
+        size_t index = i * n + j;
+        if (a[index] != b[index]) {
+    80002442:	4394                	lw	a3,0(a5)
+    80002444:	00082703          	lw	a4,0(a6)
+      for (size_t j = 0; j < n; j++) {
+    80002448:	0791                	addi	a5,a5,4
+    8000244a:	0811                	addi	a6,a6,4
+        if (a[index] != b[index]) {
+    8000244c:	fee688e3          	beq	a3,a4,8000243c <i32_compare+0x1a>
+int i32_compare(int32_t* a, int32_t* b, size_t m, size_t n) {
+    80002450:	1141                	addi	sp,sp,-16
+          printf("DIVERGENCE at index (%ld, %ld): 0x%x != 0x%x\n", i, j, a[index], b[index]);
+    80002452:	00001517          	auipc	a0,0x1
+    80002456:	24650513          	addi	a0,a0,582 # 80003698 <main+0x234>
+int i32_compare(int32_t* a, int32_t* b, size_t m, size_t n) {
+    8000245a:	e406                	sd	ra,8(sp)
+          printf("DIVERGENCE at index (%ld, %ld): 0x%x != 0x%x\n", i, j, a[index], b[index]);
+    8000245c:	49a000ef          	jal	800028f6 <printf>
+          return 1;
+        }
+      }
+    }
+    return 0;
+  }
+    80002460:	60a2                	ld	ra,8(sp)
+          return 1;
+    80002462:	4505                	li	a0,1
+  }
+    80002464:	0141                	addi	sp,sp,16
+    80002466:	8082                	ret
+    for (size_t i = 0; i < m; i++) {
+    80002468:	0585                	addi	a1,a1,1
+    8000246a:	9576                	add	a0,a0,t4
+    8000246c:	9376                	add	t1,t1,t4
+    8000246e:	fcbe11e3          	bne	t3,a1,80002430 <i32_compare+0xe>
+    return 0;
+    80002472:	4501                	li	a0,0
+  }
+    80002474:	8082                	ret
+
+0000000080002476 <vprintfmt>:
+  else
+    return va_arg(*ap, int);
+}
+
+static void vprintfmt(void (*putch)(int, void**), void **putdat, const char *fmt, va_list ap)
+{
+    80002476:	7149                	addi	sp,sp,-368
+    80002478:	f2a2                	sd	s0,352(sp)
+    8000247a:	eea6                	sd	s1,344(sp)
+    8000247c:	eaca                	sd	s2,336(sp)
+    8000247e:	e2d2                	sd	s4,320(sp)
+    80002480:	fe56                	sd	s5,312(sp)
+    80002482:	fa5a                	sd	s6,304(sp)
+    80002484:	f65e                	sd	s7,296(sp)
+    80002486:	f686                	sd	ra,360(sp)
+    80002488:	e6ce                	sd	s3,328(sp)
+    8000248a:	f262                	sd	s8,288(sp)
+    8000248c:	ee66                	sd	s9,280(sp)
+    8000248e:	e66e                	sd	s11,264(sp)
+    80002490:	892a                	mv	s2,a0
+    80002492:	84ae                	mv	s1,a1
+    80002494:	8432                	mv	s0,a2
+    80002496:	8bb6                	mv	s7,a3
+  unsigned long long num;
+  int base, lflag, width, precision, altflag;
+  char padc;
+
+  while (1) {
+    while ((ch = *(unsigned char *) fmt) != '%') {
+    80002498:	02500a13          	li	s4,37
+    width = -1;
+    precision = -1;
+    lflag = 0;
+    altflag = 0;
+  reswitch:
+    switch (ch = *(unsigned char *) fmt++) {
+    8000249c:	05500b13          	li	s6,85
+    800024a0:	00001a97          	auipc	s5,0x1
+    800024a4:	380a8a93          	addi	s5,s5,896 # 80003820 <main+0x3bc>
+    800024a8:	a029                	j	800024b2 <vprintfmt+0x3c>
+      if (ch == '\0')
+    800024aa:	cd1d                	beqz	a0,800024e8 <vprintfmt+0x72>
+      putch(ch, putdat);
+    800024ac:	85a6                	mv	a1,s1
+      fmt++;
+    800024ae:	0405                	addi	s0,s0,1
+      putch(ch, putdat);
+    800024b0:	9902                	jalr	s2
+    while ((ch = *(unsigned char *) fmt) != '%') {
+    800024b2:	00044503          	lbu	a0,0(s0)
+    800024b6:	ff451ae3          	bne	a0,s4,800024aa <vprintfmt+0x34>
+    switch (ch = *(unsigned char *) fmt++) {
+    800024ba:	00144683          	lbu	a3,1(s0)
+    fmt++;
+    800024be:	00140993          	addi	s3,s0,1
+    800024c2:	874e                	mv	a4,s3
+    padc = ' ';
+    800024c4:	02000c93          	li	s9,32
+    precision = -1;
+    800024c8:	5c7d                	li	s8,-1
+    width = -1;
+    800024ca:	5dfd                	li	s11,-1
+    lflag = 0;
+    800024cc:	4581                	li	a1,0
+    switch (ch = *(unsigned char *) fmt++) {
+    800024ce:	fdd6879b          	addiw	a5,a3,-35
+    800024d2:	0ff7f793          	zext.b	a5,a5
+    800024d6:	00170413          	addi	s0,a4,1
+    800024da:	04fb6163          	bltu	s6,a5,8000251c <vprintfmt+0xa6>
+    800024de:	078a                	slli	a5,a5,0x2
+    800024e0:	97d6                	add	a5,a5,s5
+    800024e2:	439c                	lw	a5,0(a5)
+    800024e4:	97d6                	add	a5,a5,s5
+    800024e6:	8782                	jr	a5
+      putch('%', putdat);
+      fmt = last_fmt;
+      break;
+    }
+  }
+}
+    800024e8:	70b6                	ld	ra,360(sp)
+    800024ea:	7416                	ld	s0,352(sp)
+    800024ec:	64f6                	ld	s1,344(sp)
+    800024ee:	6956                	ld	s2,336(sp)
+    800024f0:	69b6                	ld	s3,328(sp)
+    800024f2:	6a16                	ld	s4,320(sp)
+    800024f4:	7af2                	ld	s5,312(sp)
+    800024f6:	7b52                	ld	s6,304(sp)
+    800024f8:	7bb2                	ld	s7,296(sp)
+    800024fa:	7c12                	ld	s8,288(sp)
+    800024fc:	6cf2                	ld	s9,280(sp)
+    800024fe:	6db2                	ld	s11,264(sp)
+    80002500:	6175                	addi	sp,sp,368
+    80002502:	8082                	ret
+      padc = '0';
+    80002504:	8cb6                	mv	s9,a3
+      goto reswitch;
+    80002506:	00174683          	lbu	a3,1(a4)
+    switch (ch = *(unsigned char *) fmt++) {
+    8000250a:	8722                	mv	a4,s0
+    8000250c:	00170413          	addi	s0,a4,1
+    80002510:	fdd6879b          	addiw	a5,a3,-35
+    80002514:	0ff7f793          	zext.b	a5,a5
+    80002518:	fcfb73e3          	bgeu	s6,a5,800024de <vprintfmt+0x68>
+      putch('%', putdat);
+    8000251c:	85a6                	mv	a1,s1
+    8000251e:	02500513          	li	a0,37
+    80002522:	9902                	jalr	s2
+      fmt = last_fmt;
+    80002524:	844e                	mv	s0,s3
+      break;
+    80002526:	b771                	j	800024b2 <vprintfmt+0x3c>
+        precision = precision * 10 + ch - '0';
+    80002528:	fd068c1b          	addiw	s8,a3,-48
+        ch = *fmt;
+    8000252c:	00174683          	lbu	a3,1(a4)
+        if (ch < '0' || ch > '9')
+    80002530:	47a5                	li	a5,9
+    80002532:	fd06871b          	addiw	a4,a3,-48
+        ch = *fmt;
+    80002536:	0006861b          	sext.w	a2,a3
+        if (ch < '0' || ch > '9')
+    8000253a:	20e7ef63          	bltu	a5,a4,80002758 <vprintfmt+0x2e2>
+    switch (ch = *(unsigned char *) fmt++) {
+    8000253e:	8722                	mv	a4,s0
+        if (ch < '0' || ch > '9')
+    80002540:	4825                	li	a6,9
+        ch = *fmt;
+    80002542:	00174683          	lbu	a3,1(a4)
+        precision = precision * 10 + ch - '0';
+    80002546:	002c179b          	slliw	a5,s8,0x2
+    8000254a:	018787bb          	addw	a5,a5,s8
+    8000254e:	0017979b          	slliw	a5,a5,0x1
+    80002552:	9fb1                	addw	a5,a5,a2
+        if (ch < '0' || ch > '9')
+    80002554:	fd06851b          	addiw	a0,a3,-48
+      for (precision = 0; ; ++fmt) {
+    80002558:	0705                	addi	a4,a4,1
+        precision = precision * 10 + ch - '0';
+    8000255a:	fd078c1b          	addiw	s8,a5,-48
+        ch = *fmt;
+    8000255e:	0006861b          	sext.w	a2,a3
+        if (ch < '0' || ch > '9')
+    80002562:	fea870e3          	bgeu	a6,a0,80002542 <vprintfmt+0xcc>
+      if (width < 0)
+    80002566:	f60dd4e3          	bgez	s11,800024ce <vprintfmt+0x58>
+        width = precision, precision = -1;
+    8000256a:	8de2                	mv	s11,s8
+    8000256c:	5c7d                	li	s8,-1
+    8000256e:	b785                	j	800024ce <vprintfmt+0x58>
+        ch = *fmt;
+    80002570:	00174683          	lbu	a3,1(a4)
+    switch (ch = *(unsigned char *) fmt++) {
+    80002574:	8722                	mv	a4,s0
+      goto reswitch;
+    80002576:	bfa1                	j	800024ce <vprintfmt+0x58>
+      putch(ch, putdat);
+    80002578:	85a6                	mv	a1,s1
+    8000257a:	02500513          	li	a0,37
+    8000257e:	9902                	jalr	s2
+      break;
+    80002580:	bf0d                	j	800024b2 <vprintfmt+0x3c>
+      precision = va_arg(ap, int);
+    80002582:	000bac03          	lw	s8,0(s7)
+        ch = *fmt;
+    80002586:	00174683          	lbu	a3,1(a4)
+      precision = va_arg(ap, int);
+    8000258a:	0ba1                	addi	s7,s7,8
+    switch (ch = *(unsigned char *) fmt++) {
+    8000258c:	8722                	mv	a4,s0
+      goto process_precision;
+    8000258e:	bfe1                	j	80002566 <vprintfmt+0xf0>
+      putch('0', putdat);
+    80002590:	85a6                	mv	a1,s1
+    80002592:	03000513          	li	a0,48
+    80002596:	ea6a                	sd	s10,272(sp)
+    80002598:	9902                	jalr	s2
+      putch('x', putdat);
+    8000259a:	85a6                	mv	a1,s1
+    8000259c:	07800513          	li	a0,120
+    800025a0:	9902                	jalr	s2
+    800025a2:	4641                	li	a2,16
+    800025a4:	008b8713          	addi	a4,s7,8
+    return va_arg(*ap, unsigned long);
+    800025a8:	000bb783          	ld	a5,0(s7)
+    800025ac:	8bba                	mv	s7,a4
+    digs[pos++] = num % base;
+    800025ae:	02c7f5b3          	remu	a1,a5,a2
+      printnum(putch, putdat, num, base, width, padc);
+    800025b2:	000c899b          	sext.w	s3,s9
+    digs[pos++] = num % base;
+    800025b6:	0054                	addi	a3,sp,4
+    800025b8:	4705                	li	a4,1
+    800025ba:	c02e                	sw	a1,0(sp)
+    if (num < base)
+    800025bc:	16c7ea63          	bltu	a5,a2,80002730 <vprintfmt+0x2ba>
+    num /= base;
+    800025c0:	02c7d7b3          	divu	a5,a5,a2
+    if (num < base)
+    800025c4:	0691                	addi	a3,a3,4
+    800025c6:	8c3a                	mv	s8,a4
+    digs[pos++] = num % base;
+    800025c8:	2705                	addiw	a4,a4,1
+    800025ca:	02c7f5b3          	remu	a1,a5,a2
+    800025ce:	feb6ae23          	sw	a1,-4(a3)
+    if (num < base)
+    800025d2:	fec7f7e3          	bgeu	a5,a2,800025c0 <vprintfmt+0x14a>
+  while (width-- > pos)
+    800025d6:	fffd8c9b          	addiw	s9,s11,-1
+    800025da:	fff70d1b          	addiw	s10,a4,-1
+    800025de:	01b75863          	bge	a4,s11,800025ee <vprintfmt+0x178>
+    putch(padc, putdat);
+    800025e2:	85a6                	mv	a1,s1
+    800025e4:	854e                	mv	a0,s3
+  while (width-- > pos)
+    800025e6:	3cfd                	addiw	s9,s9,-1
+    putch(padc, putdat);
+    800025e8:	9902                	jalr	s2
+  while (width-- > pos)
+    800025ea:	ffac9ce3          	bne	s9,s10,800025e2 <vprintfmt+0x16c>
+    800025ee:	0c0a                	slli	s8,s8,0x2
+    800025f0:	018109b3          	add	s3,sp,s8
+    800025f4:	ffc10c93          	addi	s9,sp,-4
+    putch(digs[pos] + (digs[pos] >= 10 ? 'a' - 10 : '0'), putdat);
+    800025f8:	4c25                	li	s8,9
+    800025fa:	0009a783          	lw	a5,0(s3)
+    800025fe:	03000513          	li	a0,48
+    80002602:	00fc7463          	bgeu	s8,a5,8000260a <vprintfmt+0x194>
+    80002606:	05700513          	li	a0,87
+    8000260a:	85a6                	mv	a1,s1
+    8000260c:	9d3d                	addw	a0,a0,a5
+  while (pos-- > 0)
+    8000260e:	19f1                	addi	s3,s3,-4
+    putch(digs[pos] + (digs[pos] >= 10 ? 'a' - 10 : '0'), putdat);
+    80002610:	9902                	jalr	s2
+  while (pos-- > 0)
+    80002612:	ff9994e3          	bne	s3,s9,800025fa <vprintfmt+0x184>
+    80002616:	6d52                	ld	s10,272(sp)
+    80002618:	bd69                	j	800024b2 <vprintfmt+0x3c>
+    8000261a:	ea6a                	sd	s10,272(sp)
+  if (lflag >= 2)
+    8000261c:	4785                	li	a5,1
+      precision = va_arg(ap, int);
+    8000261e:	008b8c13          	addi	s8,s7,8
+  if (lflag >= 2)
+    80002622:	00b7c463          	blt	a5,a1,8000262a <vprintfmt+0x1b4>
+  else if (lflag)
+    80002626:	10058763          	beqz	a1,80002734 <vprintfmt+0x2be>
+    return va_arg(*ap, long);
+    8000262a:	000bb983          	ld	s3,0(s7)
+      if ((long long) num < 0) {
+    8000262e:	1009cc63          	bltz	s3,80002746 <vprintfmt+0x2d0>
+      num = getint(&ap, lflag);
+    80002632:	87ce                	mv	a5,s3
+    80002634:	8be2                	mv	s7,s8
+    80002636:	4629                	li	a2,10
+    80002638:	bf9d                	j	800025ae <vprintfmt+0x138>
+        ch = *fmt;
+    8000263a:	00174683          	lbu	a3,1(a4)
+      lflag++;
+    8000263e:	2585                	addiw	a1,a1,1
+    switch (ch = *(unsigned char *) fmt++) {
+    80002640:	8722                	mv	a4,s0
+      goto reswitch;
+    80002642:	b571                	j	800024ce <vprintfmt+0x58>
+    80002644:	ea6a                	sd	s10,272(sp)
+    switch (ch = *(unsigned char *) fmt++) {
+    80002646:	4641                	li	a2,16
+  if (lflag >= 2)
+    80002648:	4785                	li	a5,1
+      precision = va_arg(ap, int);
+    8000264a:	008b8713          	addi	a4,s7,8
+  if (lflag >= 2)
+    8000264e:	f4b7cde3          	blt	a5,a1,800025a8 <vprintfmt+0x132>
+  else if (lflag)
+    80002652:	f9b9                	bnez	a1,800025a8 <vprintfmt+0x132>
+    return va_arg(*ap, unsigned int);
+    80002654:	000be783          	lwu	a5,0(s7)
+    80002658:	8bba                	mv	s7,a4
+    8000265a:	bf91                	j	800025ae <vprintfmt+0x138>
+    8000265c:	ea6a                	sd	s10,272(sp)
+      if ((p = va_arg(ap, char *)) == NULL)
+    8000265e:	000bbd03          	ld	s10,0(s7)
+    80002662:	0ba1                	addi	s7,s7,8
+    80002664:	040d0363          	beqz	s10,800026aa <vprintfmt+0x234>
+      if (width > 0 && padc != '-')
+    80002668:	09b05e63          	blez	s11,80002704 <vprintfmt+0x28e>
+    8000266c:	02d00793          	li	a5,45
+    80002670:	04fc9f63          	bne	s9,a5,800026ce <vprintfmt+0x258>
+      for (; (ch = *p) != '\0' && (precision < 0 || --precision >= 0); width--) {
+    80002674:	000d4503          	lbu	a0,0(s10)
+    80002678:	c105                	beqz	a0,80002698 <vprintfmt+0x222>
+    8000267a:	59fd                	li	s3,-1
+    8000267c:	000c4563          	bltz	s8,80002686 <vprintfmt+0x210>
+    80002680:	3c7d                	addiw	s8,s8,-1
+    80002682:	013c0963          	beq	s8,s3,80002694 <vprintfmt+0x21e>
+        putch(ch, putdat);
+    80002686:	85a6                	mv	a1,s1
+    80002688:	9902                	jalr	s2
+      for (; (ch = *p) != '\0' && (precision < 0 || --precision >= 0); width--) {
+    8000268a:	001d4503          	lbu	a0,1(s10)
+    8000268e:	3dfd                	addiw	s11,s11,-1
+        p++;
+    80002690:	0d05                	addi	s10,s10,1
+      for (; (ch = *p) != '\0' && (precision < 0 || --precision >= 0); width--) {
+    80002692:	f56d                	bnez	a0,8000267c <vprintfmt+0x206>
+      for (; width > 0; width--)
+    80002694:	f9b051e3          	blez	s11,80002616 <vprintfmt+0x1a0>
+        putch(' ', putdat);
+    80002698:	85a6                	mv	a1,s1
+    8000269a:	02000513          	li	a0,32
+      for (; width > 0; width--)
+    8000269e:	3dfd                	addiw	s11,s11,-1
+        putch(' ', putdat);
+    800026a0:	9902                	jalr	s2
+      for (; width > 0; width--)
+    800026a2:	fe0d9be3          	bnez	s11,80002698 <vprintfmt+0x222>
+    800026a6:	6d52                	ld	s10,272(sp)
+    800026a8:	b529                	j	800024b2 <vprintfmt+0x3c>
+        p = "(null)";
+    800026aa:	00001d17          	auipc	s10,0x1
+    800026ae:	0aed0d13          	addi	s10,s10,174 # 80003758 <main+0x2f4>
+      for (; (ch = *p) != '\0' && (precision < 0 || --precision >= 0); width--) {
+    800026b2:	02800513          	li	a0,40
+      if (width > 0 && padc != '-')
+    800026b6:	fdb052e3          	blez	s11,8000267a <vprintfmt+0x204>
+    800026ba:	02d00793          	li	a5,45
+        p = "(null)";
+    800026be:	00001d17          	auipc	s10,0x1
+    800026c2:	09ad0d13          	addi	s10,s10,154 # 80003758 <main+0x2f4>
+      for (; (ch = *p) != '\0' && (precision < 0 || --precision >= 0); width--) {
+    800026c6:	02800513          	li	a0,40
+      if (width > 0 && padc != '-')
+    800026ca:	fafc88e3          	beq	s9,a5,8000267a <vprintfmt+0x204>
+        for (width -= strnlen(p, precision); width > 0; width--)
+    800026ce:	000d861b          	sext.w	a2,s11
+  return p - s;
+}
+
+size_t strnlen(const char *s, size_t n)
+{
+  const char *p = s;
+    800026d2:	87ea                	mv	a5,s10
+  while (n-- && *p)
+    800026d4:	018d06b3          	add	a3,s10,s8
+    800026d8:	000c1663          	bnez	s8,800026e4 <vprintfmt+0x26e>
+    800026dc:	a829                	j	800026f6 <vprintfmt+0x280>
+    p++;
+    800026de:	0785                	addi	a5,a5,1
+  while (n-- && *p)
+    800026e0:	00d78563          	beq	a5,a3,800026ea <vprintfmt+0x274>
+    800026e4:	0007c703          	lbu	a4,0(a5)
+    800026e8:	fb7d                	bnez	a4,800026de <vprintfmt+0x268>
+  return p - s;
+    800026ea:	41a787b3          	sub	a5,a5,s10
+        for (width -= strnlen(p, precision); width > 0; width--)
+    800026ee:	40f60dbb          	subw	s11,a2,a5
+    800026f2:	01b05963          	blez	s11,80002704 <vprintfmt+0x28e>
+          putch(padc, putdat);
+    800026f6:	2c81                	sext.w	s9,s9
+    800026f8:	85a6                	mv	a1,s1
+    800026fa:	8566                	mv	a0,s9
+        for (width -= strnlen(p, precision); width > 0; width--)
+    800026fc:	3dfd                	addiw	s11,s11,-1
+          putch(padc, putdat);
+    800026fe:	9902                	jalr	s2
+        for (width -= strnlen(p, precision); width > 0; width--)
+    80002700:	fe0d9ce3          	bnez	s11,800026f8 <vprintfmt+0x282>
+      for (; (ch = *p) != '\0' && (precision < 0 || --precision >= 0); width--) {
+    80002704:	000d4503          	lbu	a0,0(s10)
+    80002708:	d519                	beqz	a0,80002616 <vprintfmt+0x1a0>
+    8000270a:	59fd                	li	s3,-1
+    8000270c:	bf85                	j	8000267c <vprintfmt+0x206>
+      if (width < 0)
+    8000270e:	fffdc793          	not	a5,s11
+    80002712:	97fd                	srai	a5,a5,0x3f
+    80002714:	00fdf7b3          	and	a5,s11,a5
+        ch = *fmt;
+    80002718:	00174683          	lbu	a3,1(a4)
+      if (width < 0)
+    8000271c:	00078d9b          	sext.w	s11,a5
+    switch (ch = *(unsigned char *) fmt++) {
+    80002720:	8722                	mv	a4,s0
+      goto reswitch;
+    80002722:	b375                	j	800024ce <vprintfmt+0x58>
+      putch(va_arg(ap, int), putdat);
+    80002724:	000ba503          	lw	a0,0(s7)
+    80002728:	85a6                	mv	a1,s1
+    8000272a:	0ba1                	addi	s7,s7,8
+    8000272c:	9902                	jalr	s2
+      break;
+    8000272e:	b351                	j	800024b2 <vprintfmt+0x3c>
+    if (num < base)
+    80002730:	4c01                	li	s8,0
+    80002732:	b555                	j	800025d6 <vprintfmt+0x160>
+    return va_arg(*ap, int);
+    80002734:	000ba983          	lw	s3,0(s7)
+    80002738:	bddd                	j	8000262e <vprintfmt+0x1b8>
+    8000273a:	ea6a                	sd	s10,272(sp)
+    switch (ch = *(unsigned char *) fmt++) {
+    8000273c:	4629                	li	a2,10
+    8000273e:	b729                	j	80002648 <vprintfmt+0x1d2>
+    80002740:	ea6a                	sd	s10,272(sp)
+    80002742:	4621                	li	a2,8
+    80002744:	b711                	j	80002648 <vprintfmt+0x1d2>
+        putch('-', putdat);
+    80002746:	85a6                	mv	a1,s1
+    80002748:	02d00513          	li	a0,45
+    8000274c:	9902                	jalr	s2
+        num = -(long long) num;
+    8000274e:	413007b3          	neg	a5,s3
+    80002752:	8be2                	mv	s7,s8
+    80002754:	4629                	li	a2,10
+    80002756:	bda1                	j	800025ae <vprintfmt+0x138>
+    switch (ch = *(unsigned char *) fmt++) {
+    80002758:	8722                	mv	a4,s0
+    8000275a:	b531                	j	80002566 <vprintfmt+0xf0>
+
+000000008000275c <sprintf_putch.0>:
+    **pstr = ch;
+    8000275c:	619c                	ld	a5,0(a1)
+    8000275e:	00a78023          	sb	a0,0(a5)
+    (*pstr)++;
+    80002762:	619c                	ld	a5,0(a1)
+    80002764:	0785                	addi	a5,a5,1
+    80002766:	e19c                	sd	a5,0(a1)
+  }
+    80002768:	8082                	ret
+
+000000008000276a <putchar>:
+  buf[buflen++] = ch;
+    8000276a:	04022803          	lw	a6,64(tp) # 40 <buflen.1>
+    8000276e:	00020793          	mv	a5,tp
+    80002772:	97c2                	add	a5,a5,a6
+{
+    80002774:	7159                	addi	sp,sp,-112
+  buf[buflen++] = ch;
+    80002776:	0018069b          	addiw	a3,a6,1
+    8000277a:	04d22023          	sw	a3,64(tp) # 40 <buflen.1>
+    8000277e:	00a78023          	sb	a0,0(a5)
+{
+    80002782:	03f10713          	addi	a4,sp,63
+  if (ch == '\n' || buflen == sizeof(buf))
+    80002786:	47a9                	li	a5,10
+{
+    80002788:	fc077713          	andi	a4,a4,-64
+  if (ch == '\n' || buflen == sizeof(buf))
+    8000278c:	00f50963          	beq	a0,a5,8000279e <putchar+0x34>
+    80002790:	04000793          	li	a5,64
+    80002794:	00f68563          	beq	a3,a5,8000279e <putchar+0x34>
+}
+    80002798:	4501                	li	a0,0
+    8000279a:	6165                	addi	sp,sp,112
+    8000279c:	8082                	ret
+  magic_mem[0] = which;
+    8000279e:	04000793          	li	a5,64
+    800027a2:	e31c                	sd	a5,0(a4)
+  magic_mem[1] = arg0;
+    800027a4:	4785                	li	a5,1
+    800027a6:	e71c                	sd	a5,8(a4)
+    syscall(SYS_write, 1, (uintptr_t)buf, buflen);
+    800027a8:	00020613          	mv	a2,tp
+  magic_mem[2] = arg1;
+    800027ac:	eb10                	sd	a2,16(a4)
+  magic_mem[3] = arg2;
+    800027ae:	ef14                	sd	a3,24(a4)
+  __sync_synchronize();
+    800027b0:	0ff0000f          	fence
+  tohost = (uintptr_t)magic_mem;
+    800027b4:	fffff697          	auipc	a3,0xfffff
+    800027b8:	88c68693          	addi	a3,a3,-1908 # 80001040 <fromhost>
+    800027bc:	fffff797          	auipc	a5,0xfffff
+    800027c0:	84e7b223          	sd	a4,-1980(a5) # 80001000 <tohost>
+  while (fromhost == 0)
+    800027c4:	629c                	ld	a5,0(a3)
+    800027c6:	dffd                	beqz	a5,800027c4 <putchar+0x5a>
+  fromhost = 0;
+    800027c8:	fffff797          	auipc	a5,0xfffff
+    800027cc:	8607bc23          	sd	zero,-1928(a5) # 80001040 <fromhost>
+  __sync_synchronize();
+    800027d0:	0ff0000f          	fence
+    buflen = 0;
+    800027d4:	04022023          	sw	zero,64(tp) # 40 <buflen.1>
+  return magic_mem[0];
+    800027d8:	631c                	ld	a5,0(a4)
+}
+    800027da:	4501                	li	a0,0
+    800027dc:	6165                	addi	sp,sp,112
+    800027de:	8082                	ret
+
+00000000800027e0 <setStats>:
+  READ_CTR(mcycle);
+    800027e0:	b0002773          	csrr	a4,mcycle
+    800027e4:	00001797          	auipc	a5,0x1
+    800027e8:	19c78793          	addi	a5,a5,412 # 80003980 <counters>
+    800027ec:	c511                	beqz	a0,800027f8 <setStats+0x18>
+    800027ee:	e398                	sd	a4,0(a5)
+  READ_CTR(minstret);
+    800027f0:	b0202773          	csrr	a4,minstret
+    800027f4:	e798                	sd	a4,8(a5)
+}
+    800027f6:	8082                	ret
+  READ_CTR(mcycle);
+    800027f8:	6394                	ld	a3,0(a5)
+    800027fa:	00001617          	auipc	a2,0x1
+    800027fe:	f6660613          	addi	a2,a2,-154 # 80003760 <main+0x2fc>
+    80002802:	eb90                	sd	a2,16(a5)
+    80002804:	8f15                	sub	a4,a4,a3
+    80002806:	e398                	sd	a4,0(a5)
+  READ_CTR(minstret);
+    80002808:	b0202773          	csrr	a4,minstret
+    8000280c:	6794                	ld	a3,8(a5)
+    8000280e:	00001617          	auipc	a2,0x1
+    80002812:	f5a60613          	addi	a2,a2,-166 # 80003768 <main+0x304>
+    80002816:	ef90                	sd	a2,24(a5)
+    80002818:	8f15                	sub	a4,a4,a3
+    8000281a:	e798                	sd	a4,8(a5)
+}
+    8000281c:	8082                	ret
+
+000000008000281e <tohost_exit>:
+  tohost = (code << 1) | 1;
+    8000281e:	00151793          	slli	a5,a0,0x1
+    80002822:	0017e793          	ori	a5,a5,1
+    80002826:	ffffe717          	auipc	a4,0xffffe
+    8000282a:	7cf73d23          	sd	a5,2010(a4) # 80001000 <tohost>
+  while (1);
+    8000282e:	a001                	j	8000282e <tohost_exit+0x10>
+
+0000000080002830 <handle_trap>:
+  tohost = (code << 1) | 1;
+    80002830:	6785                	lui	a5,0x1
+    80002832:	a7378793          	addi	a5,a5,-1421 # a73 <buflen.1+0xa33>
+    80002836:	ffffe717          	auipc	a4,0xffffe
+    8000283a:	7cf73523          	sd	a5,1994(a4) # 80001000 <tohost>
+  while (1);
+    8000283e:	a001                	j	8000283e <handle_trap+0xe>
+
+0000000080002840 <exit>:
+{
+    80002840:	1141                	addi	sp,sp,-16
+    80002842:	e406                	sd	ra,8(sp)
+  tohost_exit(code);
+    80002844:	fdbff0ef          	jal	8000281e <tohost_exit>
+
+0000000080002848 <abort>:
+  tohost = (code << 1) | 1;
+    80002848:	10d00793          	li	a5,269
+    8000284c:	ffffe717          	auipc	a4,0xffffe
+    80002850:	7af73a23          	sd	a5,1972(a4) # 80001000 <tohost>
+  while (1);
+    80002854:	a001                	j	80002854 <abort+0xc>
+
+0000000080002856 <printstr>:
+  while (*p)
+    80002856:	00054783          	lbu	a5,0(a0)
+{
+    8000285a:	7159                	addi	sp,sp,-112
+    8000285c:	03f10693          	addi	a3,sp,63
+    80002860:	fc06f693          	andi	a3,a3,-64
+  while (*p)
+    80002864:	c3b9                	beqz	a5,800028aa <printstr+0x54>
+  const char *p = s;
+    80002866:	87aa                	mv	a5,a0
+  while (*p)
+    80002868:	0017c703          	lbu	a4,1(a5)
+    p++;
+    8000286c:	0785                	addi	a5,a5,1
+  while (*p)
+    8000286e:	ff6d                	bnez	a4,80002868 <printstr+0x12>
+  return p - s;
+    80002870:	8f89                	sub	a5,a5,a0
+  magic_mem[0] = which;
+    80002872:	04000713          	li	a4,64
+    80002876:	e298                	sd	a4,0(a3)
+  magic_mem[1] = arg0;
+    80002878:	4705                	li	a4,1
+    8000287a:	e698                	sd	a4,8(a3)
+  magic_mem[2] = arg1;
+    8000287c:	ea88                	sd	a0,16(a3)
+  magic_mem[3] = arg2;
+    8000287e:	ee9c                	sd	a5,24(a3)
+  __sync_synchronize();
+    80002880:	0ff0000f          	fence
+  tohost = (uintptr_t)magic_mem;
+    80002884:	ffffe717          	auipc	a4,0xffffe
+    80002888:	7bc70713          	addi	a4,a4,1980 # 80001040 <fromhost>
+    8000288c:	ffffe797          	auipc	a5,0xffffe
+    80002890:	76d7ba23          	sd	a3,1908(a5) # 80001000 <tohost>
+  while (fromhost == 0)
+    80002894:	631c                	ld	a5,0(a4)
+    80002896:	dffd                	beqz	a5,80002894 <printstr+0x3e>
+  fromhost = 0;
+    80002898:	ffffe797          	auipc	a5,0xffffe
+    8000289c:	7a07b423          	sd	zero,1960(a5) # 80001040 <fromhost>
+  __sync_synchronize();
+    800028a0:	0ff0000f          	fence
+  return magic_mem[0];
+    800028a4:	629c                	ld	a5,0(a3)
+}
+    800028a6:	6165                	addi	sp,sp,112
+    800028a8:	8082                	ret
+  while (*p)
+    800028aa:	4781                	li	a5,0
+    800028ac:	b7d9                	j	80002872 <printstr+0x1c>
+
+00000000800028ae <thread_entry>:
+  while (cid != 0);
+    800028ae:	c111                	beqz	a0,800028b2 <thread_entry+0x4>
+    800028b0:	a001                	j	800028b0 <thread_entry+0x2>
+}
+    800028b2:	8082                	ret
+
+00000000800028b4 <printhex>:
+{
+    800028b4:	7179                	addi	sp,sp,-48
+    800028b6:	87aa                	mv	a5,a0
+    800028b8:	f406                	sd	ra,40(sp)
+    800028ba:	0028                	addi	a0,sp,8
+    800028bc:	01710713          	addi	a4,sp,23
+    str[15-i] = (x & 0xF) + ((x & 0xF) < 10 ? '0' : 'a'-10);
+    800028c0:	4825                	li	a6,9
+    800028c2:	a011                	j	800028c6 <printhex+0x12>
+  for (i = 0; i < 16; i++)
+    800028c4:	8736                	mv	a4,a3
+    str[15-i] = (x & 0xF) + ((x & 0xF) < 10 ? '0' : 'a'-10);
+    800028c6:	00f7f613          	andi	a2,a5,15
+    800028ca:	86b2                	mv	a3,a2
+    800028cc:	03000593          	li	a1,48
+    800028d0:	00c87463          	bgeu	a6,a2,800028d8 <printhex+0x24>
+    800028d4:	05700593          	li	a1,87
+    800028d8:	9ead                	addw	a3,a3,a1
+    800028da:	00d70023          	sb	a3,0(a4)
+    x >>= 4;
+    800028de:	8391                	srli	a5,a5,0x4
+  for (i = 0; i < 16; i++)
+    800028e0:	fff70693          	addi	a3,a4,-1
+    800028e4:	fee510e3          	bne	a0,a4,800028c4 <printhex+0x10>
+  str[16] = 0;
+    800028e8:	00010c23          	sb	zero,24(sp)
+  printstr(str);
+    800028ec:	f6bff0ef          	jal	80002856 <printstr>
+}
+    800028f0:	70a2                	ld	ra,40(sp)
+    800028f2:	6145                	addi	sp,sp,48
+    800028f4:	8082                	ret
+
+00000000800028f6 <printf>:
+{
+    800028f6:	711d                	addi	sp,sp,-96
+  va_start(ap, fmt);
+    800028f8:	02810313          	addi	t1,sp,40
+{
+    800028fc:	f42e                	sd	a1,40(sp)
+    800028fe:	f832                	sd	a2,48(sp)
+    80002900:	fc36                	sd	a3,56(sp)
+  vprintfmt((void*)putchar, 0, fmt, ap);
+    80002902:	862a                	mv	a2,a0
+    80002904:	869a                	mv	a3,t1
+    80002906:	00000517          	auipc	a0,0x0
+    8000290a:	e6450513          	addi	a0,a0,-412 # 8000276a <putchar>
+    8000290e:	4581                	li	a1,0
+{
+    80002910:	ec06                	sd	ra,24(sp)
+    80002912:	e0ba                	sd	a4,64(sp)
+    80002914:	e4be                	sd	a5,72(sp)
+    80002916:	e8c2                	sd	a6,80(sp)
+    80002918:	ecc6                	sd	a7,88(sp)
+  va_start(ap, fmt);
+    8000291a:	e41a                	sd	t1,8(sp)
+  vprintfmt((void*)putchar, 0, fmt, ap);
+    8000291c:	b5bff0ef          	jal	80002476 <vprintfmt>
+}
+    80002920:	60e2                	ld	ra,24(sp)
+    80002922:	4501                	li	a0,0
+    80002924:	6125                	addi	sp,sp,96
+    80002926:	8082                	ret
+
+0000000080002928 <sprintf>:
+{
+    80002928:	711d                	addi	sp,sp,-96
+  va_start(ap, fmt);
+    8000292a:	03010e13          	addi	t3,sp,48
+{
+    8000292e:	f022                	sd	s0,32(sp)
+    80002930:	e42a                	sd	a0,8(sp)
+  char* str0 = str;
+    80002932:	842a                	mv	s0,a0
+{
+    80002934:	f832                	sd	a2,48(sp)
+    80002936:	fc36                	sd	a3,56(sp)
+  vprintfmt(sprintf_putch, (void**)&str, fmt, ap);
+    80002938:	862e                	mv	a2,a1
+    8000293a:	00000517          	auipc	a0,0x0
+    8000293e:	e2250513          	addi	a0,a0,-478 # 8000275c <sprintf_putch.0>
+    80002942:	002c                	addi	a1,sp,8
+    80002944:	86f2                	mv	a3,t3
+{
+    80002946:	f406                	sd	ra,40(sp)
+    80002948:	e4be                	sd	a5,72(sp)
+    8000294a:	e0ba                	sd	a4,64(sp)
+    8000294c:	e8c2                	sd	a6,80(sp)
+    8000294e:	ecc6                	sd	a7,88(sp)
+  va_start(ap, fmt);
+    80002950:	ec72                	sd	t3,24(sp)
+  vprintfmt(sprintf_putch, (void**)&str, fmt, ap);
+    80002952:	b25ff0ef          	jal	80002476 <vprintfmt>
+  *str = 0;
+    80002956:	67a2                	ld	a5,8(sp)
+    80002958:	00078023          	sb	zero,0(a5)
+  return str - str0;
+    8000295c:	6522                	ld	a0,8(sp)
+}
+    8000295e:	70a2                	ld	ra,40(sp)
+    80002960:	9d01                	subw	a0,a0,s0
+    80002962:	7402                	ld	s0,32(sp)
+    80002964:	6125                	addi	sp,sp,96
+    80002966:	8082                	ret
+
+0000000080002968 <memcpy>:
+  if ((((uintptr_t)dest | (uintptr_t)src | len) & (sizeof(uintptr_t)-1)) == 0) {
+    80002968:	00c5e7b3          	or	a5,a1,a2
+    8000296c:	8fc9                	or	a5,a5,a0
+    8000296e:	8b9d                	andi	a5,a5,7
+    while (d < (char*)(dest + len))
+    80002970:	00c50833          	add	a6,a0,a2
+  if ((((uintptr_t)dest | (uintptr_t)src | len) & (sizeof(uintptr_t)-1)) == 0) {
+    80002974:	cf91                	beqz	a5,80002990 <memcpy+0x28>
+    while (d < (char*)(dest + len))
+    80002976:	962e                	add	a2,a2,a1
+    char *d = dest;
+    80002978:	87aa                	mv	a5,a0
+    while (d < (char*)(dest + len))
+    8000297a:	09057c63          	bgeu	a0,a6,80002a12 <memcpy+0xaa>
+      *d++ = *s++;
+    8000297e:	0005c703          	lbu	a4,0(a1)
+    80002982:	0585                	addi	a1,a1,1
+    80002984:	0785                	addi	a5,a5,1
+    80002986:	fee78fa3          	sb	a4,-1(a5)
+    while (d < (char*)(dest + len))
+    8000298a:	fec59ae3          	bne	a1,a2,8000297e <memcpy+0x16>
+}
+    8000298e:	8082                	ret
+    while (d + 8 < end) {
+    80002990:	04050693          	addi	a3,a0,64
+    80002994:	0906f063          	bgeu	a3,a6,80002a14 <memcpy+0xac>
+    80002998:	87b6                	mv	a5,a3
+    const uintptr_t* s = src;
+    8000299a:	872e                	mv	a4,a1
+      uintptr_t reg[8] = {s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7]};
+    8000299c:	00073383          	ld	t2,0(a4)
+    800029a0:	00873283          	ld	t0,8(a4)
+    800029a4:	01073f83          	ld	t6,16(a4)
+    800029a8:	01873f03          	ld	t5,24(a4)
+    800029ac:	02073e83          	ld	t4,32(a4)
+    800029b0:	02873e03          	ld	t3,40(a4)
+    800029b4:	03073303          	ld	t1,48(a4)
+    800029b8:	03873883          	ld	a7,56(a4)
+    while (d + 8 < end) {
+    800029bc:	04078793          	addi	a5,a5,64
+      d[0] = reg[0];
+    800029c0:	f877b023          	sd	t2,-128(a5)
+    800029c4:	f857b423          	sd	t0,-120(a5)
+    800029c8:	f9f7b823          	sd	t6,-112(a5)
+    800029cc:	f9e7bc23          	sd	t5,-104(a5)
+    800029d0:	fbd7b023          	sd	t4,-96(a5)
+    800029d4:	fbc7b423          	sd	t3,-88(a5)
+    800029d8:	fa67b823          	sd	t1,-80(a5)
+    800029dc:	fb17bc23          	sd	a7,-72(a5)
+      s += 8;
+    800029e0:	04070713          	addi	a4,a4,64
+    while (d + 8 < end) {
+    800029e4:	fb07ece3          	bltu	a5,a6,8000299c <memcpy+0x34>
+    800029e8:	fbf60613          	addi	a2,a2,-65
+    800029ec:	fc067793          	andi	a5,a2,-64
+    800029f0:	04078793          	addi	a5,a5,64
+    800029f4:	fc067613          	andi	a2,a2,-64
+    800029f8:	95be                	add	a1,a1,a5
+    800029fa:	00c687b3          	add	a5,a3,a2
+    while (d < end)
+    800029fe:	f907f8e3          	bgeu	a5,a6,8000298e <memcpy+0x26>
+      *d++ = *s++;
+    80002a02:	6198                	ld	a4,0(a1)
+    80002a04:	07a1                	addi	a5,a5,8
+    80002a06:	05a1                	addi	a1,a1,8
+    80002a08:	fee7bc23          	sd	a4,-8(a5)
+    while (d < end)
+    80002a0c:	ff07ebe3          	bltu	a5,a6,80002a02 <memcpy+0x9a>
+    80002a10:	8082                	ret
+    80002a12:	8082                	ret
+    uintptr_t *d = dest;
+    80002a14:	87aa                	mv	a5,a0
+    80002a16:	b7e5                	j	800029fe <memcpy+0x96>
+
+0000000080002a18 <memset>:
+  if ((((uintptr_t)dest | len) & (sizeof(uintptr_t)-1)) == 0) {
+    80002a18:	00c567b3          	or	a5,a0,a2
+    80002a1c:	8b9d                	andi	a5,a5,7
+    while (d < (char*)(dest + len))
+    80002a1e:	962a                	add	a2,a2,a0
+  if ((((uintptr_t)dest | len) & (sizeof(uintptr_t)-1)) == 0) {
+    80002a20:	cf81                	beqz	a5,80002a38 <memset+0x20>
+      *d++ = byte;
+    80002a22:	0ff5f713          	zext.b	a4,a1
+    char *d = dest;
+    80002a26:	87aa                	mv	a5,a0
+    while (d < (char*)(dest + len))
+    80002a28:	02c57f63          	bgeu	a0,a2,80002a66 <memset+0x4e>
+      *d++ = byte;
+    80002a2c:	0785                	addi	a5,a5,1
+    80002a2e:	fee78fa3          	sb	a4,-1(a5)
+    while (d < (char*)(dest + len))
+    80002a32:	fec79de3          	bne	a5,a2,80002a2c <memset+0x14>
+}
+    80002a36:	8082                	ret
+    word |= word << 16 << 16;
+    80002a38:	010107b7          	lui	a5,0x1010
+    80002a3c:	10178793          	addi	a5,a5,257 # 1010101 <buflen.1+0x10100c1>
+    80002a40:	07c2                	slli	a5,a5,0x10
+    80002a42:	10178793          	addi	a5,a5,257
+    80002a46:	07c2                	slli	a5,a5,0x10
+    uintptr_t word = byte & 0xFF;
+    80002a48:	0ff5f713          	zext.b	a4,a1
+    80002a4c:	10178793          	addi	a5,a5,257
+    80002a50:	02f70733          	mul	a4,a4,a5
+    while (d < (uintptr_t*)(dest + len))
+    80002a54:	fec571e3          	bgeu	a0,a2,80002a36 <memset+0x1e>
+    uintptr_t *d = dest;
+    80002a58:	87aa                	mv	a5,a0
+      *d++ = word;
+    80002a5a:	07a1                	addi	a5,a5,8
+    80002a5c:	fee7bc23          	sd	a4,-8(a5)
+    while (d < (uintptr_t*)(dest + len))
+    80002a60:	fec7ede3          	bltu	a5,a2,80002a5a <memset+0x42>
+    80002a64:	8082                	ret
+    80002a66:	8082                	ret
+
+0000000080002a68 <_init>:
+{
+    80002a68:	7171                	addi	sp,sp,-176
+  size_t tdata_size = &_tdata_end - &_tdata_begin;
+    80002a6a:	00001797          	auipc	a5,0x1
+    80002a6e:	f3678793          	addi	a5,a5,-202 # 800039a0 <_tdata_begin>
+{
+    80002a72:	e152                	sd	s4,128(sp)
+  size_t tdata_size = &_tdata_end - &_tdata_begin;
+    80002a74:	00001a17          	auipc	s4,0x1
+    80002a78:	f2ca0a13          	addi	s4,s4,-212 # 800039a0 <_tdata_begin>
+{
+    80002a7c:	e54e                	sd	s3,136(sp)
+  size_t tdata_size = &_tdata_end - &_tdata_begin;
+    80002a7e:	40fa09b3          	sub	s3,s4,a5
+{
+    80002a82:	ed26                	sd	s1,152(sp)
+    80002a84:	e94a                	sd	s2,144(sp)
+    80002a86:	84aa                	mv	s1,a0
+    80002a88:	892e                	mv	s2,a1
+  memcpy(thread_pointer, &_tdata_begin, tdata_size);
+    80002a8a:	8512                	mv	a0,tp
+    80002a8c:	85be                	mv	a1,a5
+    80002a8e:	864e                	mv	a2,s3
+{
+    80002a90:	f506                	sd	ra,168(sp)
+    80002a92:	f122                	sd	s0,160(sp)
+    80002a94:	fcd6                	sd	s5,120(sp)
+  memcpy(thread_pointer, &_tdata_begin, tdata_size);
+    80002a96:	8a92                	mv	s5,tp
+    80002a98:	ed1ff0ef          	jal	80002968 <memcpy>
+  size_t tbss_size = &_tbss_end - &_tdata_end;
+    80002a9c:	88c18613          	addi	a2,gp,-1908 # 80003a04 <_tbss_end>
+  memset(thread_pointer + tdata_size, 0, tbss_size);
+    80002aa0:	41460633          	sub	a2,a2,s4
+    80002aa4:	4581                	li	a1,0
+    80002aa6:	013a8533          	add	a0,s5,s3
+    80002aaa:	f6fff0ef          	jal	80002a18 <memset>
+  thread_entry(cid, nc);
+    80002aae:	85ca                	mv	a1,s2
+    80002ab0:	8526                	mv	a0,s1
+    80002ab2:	dfdff0ef          	jal	800028ae <thread_entry>
+  int ret = main(0, 0);
+    80002ab6:	4581                	li	a1,0
+    80002ab8:	4501                	li	a0,0
+    80002aba:	1ab000ef          	jal	80003464 <main>
+    if (counters[i])
+    80002abe:	00001917          	auipc	s2,0x1
+    80002ac2:	ec290913          	addi	s2,s2,-318 # 80003980 <counters>
+    80002ac6:	00093683          	ld	a3,0(s2)
+{
+    80002aca:	03f10413          	addi	s0,sp,63
+    80002ace:	fc047413          	andi	s0,s0,-64
+  int ret = main(0, 0);
+    80002ad2:	84aa                	mv	s1,a0
+    if (counters[i])
+    80002ad4:	ea85                	bnez	a3,80002b04 <_init+0x9c>
+    80002ad6:	00893683          	ld	a3,8(s2)
+    80002ada:	e681                	bnez	a3,80002ae2 <_init+0x7a>
+  tohost_exit(code);
+    80002adc:	8526                	mv	a0,s1
+    80002ade:	d41ff0ef          	jal	8000281e <tohost_exit>
+  char* pbuf = buf;
+    80002ae2:	89a2                	mv	s3,s0
+      pbuf += sprintf(pbuf, "%s = %d\n", counter_names[i], counters[i]);
+    80002ae4:	01893603          	ld	a2,24(s2)
+    80002ae8:	854e                	mv	a0,s3
+    80002aea:	00001597          	auipc	a1,0x1
+    80002aee:	ca658593          	addi	a1,a1,-858 # 80003790 <main+0x32c>
+    80002af2:	e37ff0ef          	jal	80002928 <sprintf>
+    80002af6:	99aa                	add	s3,s3,a0
+  if (pbuf != buf)
+    80002af8:	ff3402e3          	beq	s0,s3,80002adc <_init+0x74>
+    printstr(buf);
+    80002afc:	8522                	mv	a0,s0
+    80002afe:	d59ff0ef          	jal	80002856 <printstr>
+    80002b02:	bfe9                	j	80002adc <_init+0x74>
+      pbuf += sprintf(pbuf, "%s = %d\n", counter_names[i], counters[i]);
+    80002b04:	01093603          	ld	a2,16(s2)
+    80002b08:	00001597          	auipc	a1,0x1
+    80002b0c:	c8858593          	addi	a1,a1,-888 # 80003790 <main+0x32c>
+    80002b10:	8522                	mv	a0,s0
+    80002b12:	e17ff0ef          	jal	80002928 <sprintf>
+    if (counters[i])
+    80002b16:	00893683          	ld	a3,8(s2)
+      pbuf += sprintf(pbuf, "%s = %d\n", counter_names[i], counters[i]);
+    80002b1a:	00a409b3          	add	s3,s0,a0
+    if (counters[i])
+    80002b1e:	dee9                	beqz	a3,80002af8 <_init+0x90>
+    80002b20:	b7d1                	j	80002ae4 <_init+0x7c>
+
+0000000080002b22 <strlen>:
+  while (*p)
+    80002b22:	00054783          	lbu	a5,0(a0)
+    80002b26:	cb89                	beqz	a5,80002b38 <strlen+0x16>
+  const char *p = s;
+    80002b28:	87aa                	mv	a5,a0
+  while (*p)
+    80002b2a:	0017c703          	lbu	a4,1(a5)
+    p++;
+    80002b2e:	0785                	addi	a5,a5,1
+  while (*p)
+    80002b30:	ff6d                	bnez	a4,80002b2a <strlen+0x8>
+  return p - s;
+    80002b32:	40a78533          	sub	a0,a5,a0
+    80002b36:	8082                	ret
+  while (*p)
+    80002b38:	4501                	li	a0,0
+}
+    80002b3a:	8082                	ret
+
+0000000080002b3c <strnlen>:
+  while (n-- && *p)
+    80002b3c:	00b506b3          	add	a3,a0,a1
+  const char *p = s;
+    80002b40:	87aa                	mv	a5,a0
+  while (n-- && *p)
+    80002b42:	e589                	bnez	a1,80002b4c <strnlen+0x10>
+    80002b44:	a829                	j	80002b5e <strnlen+0x22>
+    p++;
+    80002b46:	0785                	addi	a5,a5,1
+  while (n-- && *p)
+    80002b48:	00f68863          	beq	a3,a5,80002b58 <strnlen+0x1c>
+    80002b4c:	0007c703          	lbu	a4,0(a5)
+    80002b50:	fb7d                	bnez	a4,80002b46 <strnlen+0xa>
+  return p - s;
+    80002b52:	40a78533          	sub	a0,a5,a0
+}
+    80002b56:	8082                	ret
+  return p - s;
+    80002b58:	40a68533          	sub	a0,a3,a0
+    80002b5c:	8082                	ret
+  while (n-- && *p)
+    80002b5e:	4501                	li	a0,0
+    80002b60:	8082                	ret
+
+0000000080002b62 <strcmp>:
+int strcmp(const char* s1, const char* s2)
+{
+  unsigned char c1, c2;
+
+  do {
+    c1 = *s1++;
+    80002b62:	00054783          	lbu	a5,0(a0)
+    c2 = *s2++;
+    80002b66:	0585                	addi	a1,a1,1
+    c1 = *s1++;
+    80002b68:	0505                	addi	a0,a0,1
+    c2 = *s2++;
+    80002b6a:	fff5c703          	lbu	a4,-1(a1)
+  } while (c1 != 0 && c1 == c2);
+    80002b6e:	c799                	beqz	a5,80002b7c <strcmp+0x1a>
+    80002b70:	fee789e3          	beq	a5,a4,80002b62 <strcmp>
+
+  return c1 - c2;
+    80002b74:	0007851b          	sext.w	a0,a5
+}
+    80002b78:	9d19                	subw	a0,a0,a4
+    80002b7a:	8082                	ret
+    80002b7c:	4501                	li	a0,0
+    80002b7e:	bfed                	j	80002b78 <strcmp+0x16>
+
+0000000080002b80 <strcpy>:
+
+char* strcpy(char* dest, const char* src)
+{
+  char* d = dest;
+    80002b80:	87aa                	mv	a5,a0
+  while ((*d++ = *src++))
+    80002b82:	0005c703          	lbu	a4,0(a1)
+    80002b86:	0785                	addi	a5,a5,1
+    80002b88:	0585                	addi	a1,a1,1
+    80002b8a:	fee78fa3          	sb	a4,-1(a5)
+    80002b8e:	fb75                	bnez	a4,80002b82 <strcpy+0x2>
+    ;
+  return dest;
+}
+    80002b90:	8082                	ret
+
+0000000080002b92 <atol>:
+long atol(const char* str)
+{
+  long res = 0;
+  int sign = 0;
+
+  while (*str == ' ')
+    80002b92:	00054703          	lbu	a4,0(a0)
+    80002b96:	02000693          	li	a3,32
+{
+    80002b9a:	87aa                	mv	a5,a0
+  while (*str == ' ')
+    80002b9c:	00d71763          	bne	a4,a3,80002baa <atol+0x18>
+    80002ba0:	0017c703          	lbu	a4,1(a5)
+    str++;
+    80002ba4:	0785                	addi	a5,a5,1
+  while (*str == ' ')
+    80002ba6:	fed70de3          	beq	a4,a3,80002ba0 <atol+0xe>
+
+  if (*str == '-' || *str == '+') {
+    80002baa:	02d00693          	li	a3,45
+    80002bae:	04d70163          	beq	a4,a3,80002bf0 <atol+0x5e>
+    80002bb2:	02b00693          	li	a3,43
+    80002bb6:	02d70763          	beq	a4,a3,80002be4 <atol+0x52>
+    sign = *str == '-';
+    str++;
+  }
+
+  while (*str) {
+    80002bba:	0007c683          	lbu	a3,0(a5)
+  int sign = 0;
+    80002bbe:	4581                	li	a1,0
+  while (*str) {
+    80002bc0:	ce8d                	beqz	a3,80002bfa <atol+0x68>
+  int sign = 0;
+    80002bc2:	4501                	li	a0,0
+    res *= 10;
+    res += *str++ - '0';
+    80002bc4:	0785                	addi	a5,a5,1
+    res *= 10;
+    80002bc6:	00251713          	slli	a4,a0,0x2
+    res += *str++ - '0';
+    80002bca:	fd06861b          	addiw	a2,a3,-48
+  while (*str) {
+    80002bce:	0007c683          	lbu	a3,0(a5)
+    res *= 10;
+    80002bd2:	972a                	add	a4,a4,a0
+    80002bd4:	0706                	slli	a4,a4,0x1
+    res += *str++ - '0';
+    80002bd6:	00e60533          	add	a0,a2,a4
+  while (*str) {
+    80002bda:	f6ed                	bnez	a3,80002bc4 <atol+0x32>
+  }
+
+  return sign ? -res : res;
+    80002bdc:	c185                	beqz	a1,80002bfc <atol+0x6a>
+    80002bde:	40a00533          	neg	a0,a0
+    80002be2:	8082                	ret
+  while (*str) {
+    80002be4:	0017c683          	lbu	a3,1(a5)
+    str++;
+    80002be8:	0785                	addi	a5,a5,1
+  while (*str) {
+    80002bea:	ca81                	beqz	a3,80002bfa <atol+0x68>
+    sign = *str == '-';
+    80002bec:	4581                	li	a1,0
+    80002bee:	bfd1                	j	80002bc2 <atol+0x30>
+  while (*str) {
+    80002bf0:	0017c683          	lbu	a3,1(a5)
+    sign = *str == '-';
+    80002bf4:	4585                	li	a1,1
+    str++;
+    80002bf6:	0785                	addi	a5,a5,1
+  while (*str) {
+    80002bf8:	f6e9                	bnez	a3,80002bc2 <atol+0x30>
+  return sign ? -res : res;
+    80002bfa:	4501                	li	a0,0
+}
+    80002bfc:	8082                	ret
+
+0000000080002bfe <fdotp_v64b>:
+// 64-bit dot-product: a * b
+double fdotp_v64b(const double *a, const double *b, size_t avl) {
+#ifdef INTRINSICS
+
+  size_t orig_avl = avl;
+  size_t vl = __riscv_vsetvlmax_e64m8();
+    80002bfe:	0db076d7          	vsetvli	a3,zero,e64,m8,ta,ma
+
+  double *a_ = (double *)a;
+  double *b_ = (double *)b;
+
+  // Clean the accumulator
+  acc = __riscv_vfmv_s_f_f64m8(0, vl);
+    80002c02:	5e003c57          	vmv.v.i	v24,0
+  red = __riscv_vfmv_s_f_f64m1(0, vl);
+    80002c06:	0d86f057          	vsetvli	zero,a3,e64,m1,ta,ma
+    80002c0a:	5e003057          	vmv.v.i	v0,0
+  // Stripmine and accumulate a partial reduced vector
+  for (; avl > 0; avl -= vl) {
+    80002c0e:	ce19                	beqz	a2,80002c2c <fdotp_v64b+0x2e>
+    vl = __riscv_vsetvl_e64m8(avl);
+    80002c10:	0db677d7          	vsetvli	a5,a2,e64,m8,ta,ma
+    buf_a = __riscv_vle64_v_f64m8(a_, vl);
+    buf_b = __riscv_vle64_v_f64m8(b_, vl);
+    // Multiply and accumulate
+    acc = __riscv_vfmacc_vv_f64m8(acc, buf_a, buf_b, vl);
+    // Bump pointers
+    a_ += vl;
+    80002c14:	00379713          	slli	a4,a5,0x3
+  for (; avl > 0; avl -= vl) {
+    80002c18:	8e1d                	sub	a2,a2,a5
+    buf_a = __riscv_vle64_v_f64m8(a_, vl);
+    80002c1a:	02057807          	vle64.v	v16,(a0)
+    buf_b = __riscv_vle64_v_f64m8(b_, vl);
+    80002c1e:	0205f407          	vle64.v	v8,(a1)
+    a_ += vl;
+    80002c22:	953a                	add	a0,a0,a4
+    b_ += vl;
+    80002c24:	95ba                	add	a1,a1,a4
+    acc = __riscv_vfmacc_vv_f64m8(acc, buf_a, buf_b, vl);
+    80002c26:	b2881c57          	vfmacc.vv	v24,v16,v8
+  for (; avl > 0; avl -= vl) {
+    80002c2a:	f27d                	bnez	a2,80002c10 <fdotp_v64b+0x12>
+  }
+
+  // Reduce and return
+  vl = __riscv_vsetvlmax_e64m8();
+  red = __riscv_vfredusum_vs_f64m8_f64m1(acc, red, vl);
+    80002c2c:	0db076d7          	vsetvli	a3,zero,e64,m8,ta,ma
+    80002c30:	07801c57          	vfredusum.vs	v24,v24,v0
+  asm volatile("vfredusum.vs v0, v24, v0");
+  asm volatile("vfmv.f.s %0, v0" : "=f"(red));
+  return red;
+
+#endif
+}
+    80002c34:	43801557          	vfmv.f.s	fa0,v24
+    80002c38:	8082                	ret
+
+0000000080002c3a <fdotp_v32b>:
+// 32-bit dot-product: a * b
+float fdotp_v32b(const float *a, const float *b, size_t avl) {
+#ifdef INTRINSICS
+
+  size_t orig_avl = avl;
+  size_t vl = __riscv_vsetvl_e32m8(avl);
+    80002c3a:	0d3677d7          	vsetvli	a5,a2,e32,m8,ta,ma
+
+  float *a_ = (float *)a;
+  float *b_ = (float *)b;
+
+  // Clean the accumulator
+  acc = __riscv_vfmv_s_f_f32m8(0, vl);
+    80002c3e:	5e003c57          	vmv.v.i	v24,0
+  red = __riscv_vfmv_s_f_f32m1(0, vl);
+    80002c42:	0d07f057          	vsetvli	zero,a5,e32,m1,ta,ma
+    80002c46:	5e003057          	vmv.v.i	v0,0
+  // Stripmine and accumulate a partial reduced vector
+  for (; avl > 0; avl -= vl) {
+    80002c4a:	ce1d                	beqz	a2,80002c88 <fdotp_v32b+0x4e>
+    buf_b = __riscv_vle32_v_f32m8(b_, vl);
+    // Multiply and accumulate
+    acc = __riscv_vfmacc_vv_f32m8(acc, buf_a, buf_b, vl);
+
+    // Bump pointers
+    a_ += vl;
+    80002c4c:	00279713          	slli	a4,a5,0x2
+    buf_a = __riscv_vle32_v_f32m8(a_, vl);
+    80002c50:	0d37f057          	vsetvli	zero,a5,e32,m8,ta,ma
+    80002c54:	02056807          	vle32.v	v16,(a0)
+    buf_b = __riscv_vle32_v_f32m8(b_, vl);
+    80002c58:	0205e407          	vle32.v	v8,(a1)
+    a_ += vl;
+    80002c5c:	953a                	add	a0,a0,a4
+    b_ += vl;
+    80002c5e:	95ba                	add	a1,a1,a4
+    acc = __riscv_vfmacc_vv_f32m8(acc, buf_a, buf_b, vl);
+    80002c60:	b2881c57          	vfmacc.vv	v24,v16,v8
+  for (; avl > 0; avl -= vl) {
+    80002c64:	40f60733          	sub	a4,a2,a5
+    80002c68:	02f60063          	beq	a2,a5,80002c88 <fdotp_v32b+0x4e>
+    vl = __riscv_vsetvl_e32m8(avl);
+    80002c6c:	0d3777d7          	vsetvli	a5,a4,e32,m8,ta,ma
+    a_ += vl;
+    80002c70:	00279693          	slli	a3,a5,0x2
+  for (; avl > 0; avl -= vl) {
+    80002c74:	8f1d                	sub	a4,a4,a5
+    buf_a = __riscv_vle32_v_f32m8(a_, vl);
+    80002c76:	02056807          	vle32.v	v16,(a0)
+    buf_b = __riscv_vle32_v_f32m8(b_, vl);
+    80002c7a:	0205e407          	vle32.v	v8,(a1)
+    a_ += vl;
+    80002c7e:	9536                	add	a0,a0,a3
+    b_ += vl;
+    80002c80:	95b6                	add	a1,a1,a3
+    acc = __riscv_vfmacc_vv_f32m8(acc, buf_a, buf_b, vl);
+    80002c82:	b2881c57          	vfmacc.vv	v24,v16,v8
+  for (; avl > 0; avl -= vl) {
+    80002c86:	f37d                	bnez	a4,80002c6c <fdotp_v32b+0x32>
+  }
+
+  // Reduce and return
+  vl = __riscv_vsetvlmax_e64m8();
+    80002c88:	05b077d7          	vsetvli	a5,zero,e64,m8,ta,mu
+  red = __riscv_vfredusum_vs_f32m8_f32m1(acc, red, vl);
+    80002c8c:	0d37f057          	vsetvli	zero,a5,e32,m8,ta,ma
+    80002c90:	07801c57          	vfredusum.vs	v24,v24,v0
+  asm volatile("vfredusum.vs v0, v24, v0");
+  asm volatile("vfmv.f.s %0, v0" : "=f"(red));
+  return red;
+
+#endif
+}
+    80002c94:	43801557          	vfmv.f.s	fa0,v24
+    80002c98:	8082                	ret
+
+0000000080002c9a <fdotp_v16b>:
+
+/* #else */
+
+  size_t orig_avl = avl;
+  size_t vl;
+  asm volatile("vsetvli %0, %1, e16, m8, ta, ma" : "=r"(vl) : "r"(avl));
+    80002c9a:	0cb677d7          	vsetvli	a5,a2,e16,m8,ta,ma
+
+  _Float16 *a_ = (_Float16 *)a;
+  _Float16 *b_ = (_Float16 *)b;
+
+  // Clean the accumulator
+  asm volatile("vmv.s.x v0, zero");
+    80002c9e:	42006057          	vmv.s.x	v0,zero
+  // Stripmine and accumulate a partial reduced vector
+  for (; avl > 0; avl -= vl) {
+    80002ca2:	ca1d                	beqz	a2,80002cd8 <fdotp_v16b+0x3e>
+    80002ca4:	87b2                	mv	a5,a2
+    80002ca6:	a809                	j	80002cb8 <fdotp_v16b+0x1e>
+    asm volatile("vle16.v v16, (%0)" ::"r"(b_));
+    // Multiply and accumulate
+    if (avl == orig_avl) {
+      asm volatile("vfmul.vv v24, v8, v16");
+    } else {
+      asm volatile("vfmacc.vv v24, v8, v16");
+    80002ca8:	b3041c57          	vfmacc.vv	v24,v8,v16
+    }
+    // Bump pointers
+    a_ += vl;
+    80002cac:	00169713          	slli	a4,a3,0x1
+  for (; avl > 0; avl -= vl) {
+    80002cb0:	8f95                	sub	a5,a5,a3
+    a_ += vl;
+    80002cb2:	953a                	add	a0,a0,a4
+    b_ += vl;
+    80002cb4:	95ba                	add	a1,a1,a4
+  for (; avl > 0; avl -= vl) {
+    80002cb6:	c38d                	beqz	a5,80002cd8 <fdotp_v16b+0x3e>
+    asm volatile("vsetvli %0, %1, e16, m8, ta, ma" : "=r"(vl) : "r"(avl));
+    80002cb8:	0cb7f6d7          	vsetvli	a3,a5,e16,m8,ta,ma
+    asm volatile("vle16.v v8,  (%0)" ::"r"(a_));
+    80002cbc:	02055407          	vle16.v	v8,(a0)
+    asm volatile("vle16.v v16, (%0)" ::"r"(b_));
+    80002cc0:	0205d807          	vle16.v	v16,(a1)
+    if (avl == orig_avl) {
+    80002cc4:	fef612e3          	bne	a2,a5,80002ca8 <fdotp_v16b+0xe>
+      asm volatile("vfmul.vv v24, v8, v16");
+    80002cc8:	92881c57          	vfmul.vv	v24,v8,v16
+    a_ += vl;
+    80002ccc:	00169713          	slli	a4,a3,0x1
+  for (; avl > 0; avl -= vl) {
+    80002cd0:	8f95                	sub	a5,a5,a3
+    a_ += vl;
+    80002cd2:	953a                	add	a0,a0,a4
+    b_ += vl;
+    80002cd4:	95ba                	add	a1,a1,a4
+  for (; avl > 0; avl -= vl) {
+    80002cd6:	f3ed                	bnez	a5,80002cb8 <fdotp_v16b+0x1e>
+  }
+
+  // Reduce and return
+  asm volatile("vfredusum.vs v0, v24, v0");
+    80002cd8:	07801057          	vfredusum.vs	v0,v24,v0
+  asm volatile("vfmv.f.s %0, v0" : "=f"(red));
+    80002cdc:	42001557          	vfmv.f.s	fa0,v0
+  return red;
+
+/* #endif */
+}
+    80002ce0:	8082                	ret
+
+0000000080002ce2 <fdotp_s64b>:
+  acc4 = 0;
+  acc5 = 0;
+  acc6 = 0;
+  acc7 = 0;
+
+  for (uint64_t i = 0; i < avl; i += 8) {
+    80002ce2:	c271                	beqz	a2,80002da6 <fdotp_s64b+0xc4>
+  acc7 = 0;
+    80002ce4:	f2000753          	fmv.d.x	fa4,zero
+    80002ce8:	fff60793          	addi	a5,a2,-1
+    80002cec:	838d                	srli	a5,a5,0x3
+  acc6 = 0;
+    80002cee:	22e706d3          	fmv.d	fa3,fa4
+  acc5 = 0;
+    80002cf2:	22e70653          	fmv.d	fa2,fa4
+  acc4 = 0;
+    80002cf6:	22e705d3          	fmv.d	fa1,fa4
+  acc3 = 0;
+    80002cfa:	22e70053          	fmv.d	ft0,fa4
+  acc2 = 0;
+    80002cfe:	22e700d3          	fmv.d	ft1,fa4
+  acc1 = 0;
+    80002d02:	22e70553          	fmv.d	fa0,fa4
+  acc0 = 0;
+    80002d06:	22e707d3          	fmv.d	fa5,fa4
+double fdotp_s64b(const double *a, const double *b, size_t avl) {
+    80002d0a:	1101                	addi	sp,sp,-32
+    80002d0c:	079a                	slli	a5,a5,0x6
+    80002d0e:	04050713          	addi	a4,a0,64
+    80002d12:	ac22                	fsd	fs0,24(sp)
+    80002d14:	a826                	fsd	fs1,16(sp)
+    80002d16:	a44a                	fsd	fs2,8(sp)
+    80002d18:	97ba                	add	a5,a5,a4
+    acc0 += a[i + 0] * b[i + 0];
+    80002d1a:	2104                	fld	fs1,0(a0)
+    80002d1c:	0005b907          	fld	fs2,0(a1)
+    acc1 += a[i + 1] * b[i + 1];
+    80002d20:	2500                	fld	fs0,8(a0)
+    acc2 += a[i + 2] * b[i + 2];
+    80002d22:	01053f87          	fld	ft11,16(a0)
+    80002d26:	0105bf07          	fld	ft10,16(a1)
+    acc3 += a[i + 3] * b[i + 3];
+    80002d2a:	01853e87          	fld	ft9,24(a0)
+    80002d2e:	0185be07          	fld	ft8,24(a1)
+    acc4 += a[i + 4] * b[i + 4];
+    80002d32:	02053887          	fld	fa7,32(a0)
+    80002d36:	0205b807          	fld	fa6,32(a1)
+    acc5 += a[i + 5] * b[i + 5];
+    80002d3a:	02853387          	fld	ft7,40(a0)
+    80002d3e:	0285b307          	fld	ft6,40(a1)
+    acc6 += a[i + 6] * b[i + 6];
+    80002d42:	03053287          	fld	ft5,48(a0)
+    80002d46:	0305b207          	fld	ft4,48(a1)
+    acc7 += a[i + 7] * b[i + 7];
+    80002d4a:	03853187          	fld	ft3,56(a0)
+    80002d4e:	0385b107          	fld	ft2,56(a1)
+    acc0 += a[i + 0] * b[i + 0];
+    80002d52:	7b24f7c3          	fmadd.d	fa5,fs1,fs2,fa5
+    acc1 += a[i + 1] * b[i + 1];
+    80002d56:	2584                	fld	fs1,8(a1)
+  for (uint64_t i = 0; i < avl; i += 8) {
+    80002d58:	04050513          	addi	a0,a0,64
+    acc2 += a[i + 2] * b[i + 2];
+    80002d5c:	0beff0c3          	fmadd.d	ft1,ft11,ft10,ft1
+    acc1 += a[i + 1] * b[i + 1];
+    80002d60:	52947543          	fmadd.d	fa0,fs0,fs1,fa0
+    acc3 += a[i + 3] * b[i + 3];
+    80002d64:	03cef043          	fmadd.d	ft0,ft9,ft8,ft0
+    acc4 += a[i + 4] * b[i + 4];
+    80002d68:	5b08f5c3          	fmadd.d	fa1,fa7,fa6,fa1
+    acc5 += a[i + 5] * b[i + 5];
+    80002d6c:	6263f643          	fmadd.d	fa2,ft7,ft6,fa2
+    acc6 += a[i + 6] * b[i + 6];
+    80002d70:	6a42f6c3          	fmadd.d	fa3,ft5,ft4,fa3
+    acc7 += a[i + 7] * b[i + 7];
+    80002d74:	7221f743          	fmadd.d	fa4,ft3,ft2,fa4
+  for (uint64_t i = 0; i < avl; i += 8) {
+    80002d78:	04058593          	addi	a1,a1,64
+    80002d7c:	f8a79fe3          	bne	a5,a0,80002d1a <fdotp_s64b+0x38>
+  acc6 += acc7;
+
+  acc0 += acc2;
+  acc4 += acc6;
+
+  acc0 += acc4;
+    80002d80:	02a7f553          	fadd.d	fa0,fa5,fa0
+
+  return acc0;
+}
+    80002d84:	2462                	fld	fs0,24(sp)
+    80002d86:	24c2                	fld	fs1,16(sp)
+    80002d88:	2922                	fld	fs2,8(sp)
+    80002d8a:	6105                	addi	sp,sp,32
+  acc0 += acc4;
+    80002d8c:	02157553          	fadd.d	fa0,fa0,ft1
+    80002d90:	02057553          	fadd.d	fa0,fa0,ft0
+    80002d94:	02b57553          	fadd.d	fa0,fa0,fa1
+    80002d98:	02c57553          	fadd.d	fa0,fa0,fa2
+    80002d9c:	02d57553          	fadd.d	fa0,fa0,fa3
+    80002da0:	02e57553          	fadd.d	fa0,fa0,fa4
+}
+    80002da4:	8082                	ret
+  for (uint64_t i = 0; i < avl; i += 8) {
+    80002da6:	f2000553          	fmv.d.x	fa0,zero
+}
+    80002daa:	8082                	ret
+
+0000000080002dac <fdotp_s32b>:
+  acc4 = 0;
+  acc5 = 0;
+  acc6 = 0;
+  acc7 = 0;
+
+  for (uint64_t i = 0; i < avl; i += 8) {
+    80002dac:	c669                	beqz	a2,80002e76 <fdotp_s32b+0xca>
+  acc7 = 0;
+    80002dae:	f0000753          	fmv.w.x	fa4,zero
+    80002db2:	fff60793          	addi	a5,a2,-1
+    80002db6:	838d                	srli	a5,a5,0x3
+  acc6 = 0;
+    80002db8:	20e706d3          	fmv.s	fa3,fa4
+  acc5 = 0;
+    80002dbc:	20e70653          	fmv.s	fa2,fa4
+  acc4 = 0;
+    80002dc0:	20e705d3          	fmv.s	fa1,fa4
+  acc3 = 0;
+    80002dc4:	20e70053          	fmv.s	ft0,fa4
+  acc2 = 0;
+    80002dc8:	20e700d3          	fmv.s	ft1,fa4
+  acc1 = 0;
+    80002dcc:	20e70553          	fmv.s	fa0,fa4
+  acc0 = 0;
+    80002dd0:	20e707d3          	fmv.s	fa5,fa4
+float fdotp_s32b(const float *a, const float *b, size_t avl) {
+    80002dd4:	1101                	addi	sp,sp,-32
+    80002dd6:	0796                	slli	a5,a5,0x5
+    80002dd8:	02050713          	addi	a4,a0,32
+    80002ddc:	ac22                	fsd	fs0,24(sp)
+    80002dde:	a826                	fsd	fs1,16(sp)
+    80002de0:	a44a                	fsd	fs2,8(sp)
+    80002de2:	97ba                	add	a5,a5,a4
+    acc0 += a[i + 0] * b[i + 0];
+    80002de4:	00052487          	flw	fs1,0(a0)
+    80002de8:	0005a907          	flw	fs2,0(a1)
+    acc1 += a[i + 1] * b[i + 1];
+    80002dec:	00452407          	flw	fs0,4(a0)
+    acc2 += a[i + 2] * b[i + 2];
+    80002df0:	00852f87          	flw	ft11,8(a0)
+    80002df4:	0085af07          	flw	ft10,8(a1)
+    acc3 += a[i + 3] * b[i + 3];
+    80002df8:	00c52e87          	flw	ft9,12(a0)
+    80002dfc:	00c5ae07          	flw	ft8,12(a1)
+    acc4 += a[i + 4] * b[i + 4];
+    80002e00:	01052887          	flw	fa7,16(a0)
+    80002e04:	0105a807          	flw	fa6,16(a1)
+    acc5 += a[i + 5] * b[i + 5];
+    80002e08:	01452387          	flw	ft7,20(a0)
+    80002e0c:	0145a307          	flw	ft6,20(a1)
+    acc6 += a[i + 6] * b[i + 6];
+    80002e10:	01852287          	flw	ft5,24(a0)
+    80002e14:	0185a207          	flw	ft4,24(a1)
+    acc7 += a[i + 7] * b[i + 7];
+    80002e18:	01c52187          	flw	ft3,28(a0)
+    80002e1c:	01c5a107          	flw	ft2,28(a1)
+    acc0 += a[i + 0] * b[i + 0];
+    80002e20:	7924f7c3          	fmadd.s	fa5,fs1,fs2,fa5
+    acc1 += a[i + 1] * b[i + 1];
+    80002e24:	0045a487          	flw	fs1,4(a1)
+  for (uint64_t i = 0; i < avl; i += 8) {
+    80002e28:	02050513          	addi	a0,a0,32
+    acc2 += a[i + 2] * b[i + 2];
+    80002e2c:	09eff0c3          	fmadd.s	ft1,ft11,ft10,ft1
+    acc1 += a[i + 1] * b[i + 1];
+    80002e30:	50947543          	fmadd.s	fa0,fs0,fs1,fa0
+    acc3 += a[i + 3] * b[i + 3];
+    80002e34:	01cef043          	fmadd.s	ft0,ft9,ft8,ft0
+    acc4 += a[i + 4] * b[i + 4];
+    80002e38:	5908f5c3          	fmadd.s	fa1,fa7,fa6,fa1
+    acc5 += a[i + 5] * b[i + 5];
+    80002e3c:	6063f643          	fmadd.s	fa2,ft7,ft6,fa2
+    acc6 += a[i + 6] * b[i + 6];
+    80002e40:	6842f6c3          	fmadd.s	fa3,ft5,ft4,fa3
+    acc7 += a[i + 7] * b[i + 7];
+    80002e44:	7021f743          	fmadd.s	fa4,ft3,ft2,fa4
+  for (uint64_t i = 0; i < avl; i += 8) {
+    80002e48:	02058593          	addi	a1,a1,32
+    80002e4c:	f8a79ce3          	bne	a5,a0,80002de4 <fdotp_s32b+0x38>
+  acc6 += acc7;
+
+  acc0 += acc2;
+  acc4 += acc6;
+
+  acc0 += acc4;
+    80002e50:	00a7f553          	fadd.s	fa0,fa5,fa0
+
+  return acc0;
+}
+    80002e54:	2462                	fld	fs0,24(sp)
+    80002e56:	24c2                	fld	fs1,16(sp)
+    80002e58:	2922                	fld	fs2,8(sp)
+  acc0 += acc4;
+    80002e5a:	00157553          	fadd.s	fa0,fa0,ft1
+}
+    80002e5e:	6105                	addi	sp,sp,32
+  acc0 += acc4;
+    80002e60:	00057553          	fadd.s	fa0,fa0,ft0
+    80002e64:	00b57553          	fadd.s	fa0,fa0,fa1
+    80002e68:	00c57553          	fadd.s	fa0,fa0,fa2
+    80002e6c:	00d57553          	fadd.s	fa0,fa0,fa3
+    80002e70:	00e57553          	fadd.s	fa0,fa0,fa4
+}
+    80002e74:	8082                	ret
+  for (uint64_t i = 0; i < avl; i += 8) {
+    80002e76:	f0000553          	fmv.w.x	fa0,zero
+}
+    80002e7a:	8082                	ret
+
+0000000080002e7c <fdotp_s16b>:
+  acc4 = 0;
+  acc5 = 0;
+  acc6 = 0;
+  acc7 = 0;
+
+  for (uint64_t i = 0; i < avl; i += 8) {
+    80002e7c:	c669                	beqz	a2,80002f46 <fdotp_s16b+0xca>
+  acc7 = 0;
+    80002e7e:	f4000753          	fmv.h.x	fa4,zero
+    80002e82:	fff60793          	addi	a5,a2,-1
+    80002e86:	838d                	srli	a5,a5,0x3
+  acc6 = 0;
+    80002e88:	24e706d3          	fmv.h	fa3,fa4
+  acc5 = 0;
+    80002e8c:	24e70653          	fmv.h	fa2,fa4
+  acc4 = 0;
+    80002e90:	24e705d3          	fmv.h	fa1,fa4
+  acc3 = 0;
+    80002e94:	24e70053          	fmv.h	ft0,fa4
+  acc2 = 0;
+    80002e98:	24e700d3          	fmv.h	ft1,fa4
+  acc1 = 0;
+    80002e9c:	24e70553          	fmv.h	fa0,fa4
+  acc0 = 0;
+    80002ea0:	24e707d3          	fmv.h	fa5,fa4
+_Float16 fdotp_s16b(const _Float16 *a, const _Float16 *b, size_t avl) {
+    80002ea4:	1101                	addi	sp,sp,-32
+    80002ea6:	0792                	slli	a5,a5,0x4
+    80002ea8:	01050713          	addi	a4,a0,16
+    80002eac:	ac22                	fsd	fs0,24(sp)
+    80002eae:	a826                	fsd	fs1,16(sp)
+    80002eb0:	a44a                	fsd	fs2,8(sp)
+    80002eb2:	a04e                	fsd	fs3,0(sp)
+    80002eb4:	97ba                	add	a5,a5,a4
+    acc0 += a[i + 0] * b[i + 0];
+    80002eb6:	00051987          	flh	fs3,0(a0)
+    80002eba:	00059907          	flh	fs2,0(a1)
+    acc1 += a[i + 1] * b[i + 1];
+    80002ebe:	00251487          	flh	fs1,2(a0)
+    80002ec2:	00259407          	flh	fs0,2(a1)
+    acc2 += a[i + 2] * b[i + 2];
+    80002ec6:	00451f87          	flh	ft11,4(a0)
+    80002eca:	00459f07          	flh	ft10,4(a1)
+    acc3 += a[i + 3] * b[i + 3];
+    80002ece:	00651e87          	flh	ft9,6(a0)
+    80002ed2:	00659e07          	flh	ft8,6(a1)
+    acc4 += a[i + 4] * b[i + 4];
+    80002ed6:	00851887          	flh	fa7,8(a0)
+    80002eda:	00859807          	flh	fa6,8(a1)
+    acc5 += a[i + 5] * b[i + 5];
+    80002ede:	00a51387          	flh	ft7,10(a0)
+    80002ee2:	00a59307          	flh	ft6,10(a1)
+    acc6 += a[i + 6] * b[i + 6];
+    80002ee6:	00c51287          	flh	ft5,12(a0)
+    80002eea:	00c59207          	flh	ft4,12(a1)
+    acc7 += a[i + 7] * b[i + 7];
+    80002eee:	00e51187          	flh	ft3,14(a0)
+    80002ef2:	00e59107          	flh	ft2,14(a1)
+  for (uint64_t i = 0; i < avl; i += 8) {
+    80002ef6:	0541                	addi	a0,a0,16
+    80002ef8:	05c1                	addi	a1,a1,16
+    acc0 += a[i + 0] * b[i + 0];
+    80002efa:	7d29f7c3          	fmadd.h	fa5,fs3,fs2,fa5
+    acc1 += a[i + 1] * b[i + 1];
+    80002efe:	5484f543          	fmadd.h	fa0,fs1,fs0,fa0
+    acc2 += a[i + 2] * b[i + 2];
+    80002f02:	0deff0c3          	fmadd.h	ft1,ft11,ft10,ft1
+    acc3 += a[i + 3] * b[i + 3];
+    80002f06:	05cef043          	fmadd.h	ft0,ft9,ft8,ft0
+    acc4 += a[i + 4] * b[i + 4];
+    80002f0a:	5d08f5c3          	fmadd.h	fa1,fa7,fa6,fa1
+    acc5 += a[i + 5] * b[i + 5];
+    80002f0e:	6463f643          	fmadd.h	fa2,ft7,ft6,fa2
+    acc6 += a[i + 6] * b[i + 6];
+    80002f12:	6c42f6c3          	fmadd.h	fa3,ft5,ft4,fa3
+    acc7 += a[i + 7] * b[i + 7];
+    80002f16:	7421f743          	fmadd.h	fa4,ft3,ft2,fa4
+  for (uint64_t i = 0; i < avl; i += 8) {
+    80002f1a:	f8a79ee3          	bne	a5,a0,80002eb6 <fdotp_s16b+0x3a>
+  acc4 += acc6;
+
+  acc0 += acc4;
+
+  return acc0;
+}
+    80002f1e:	2462                	fld	fs0,24(sp)
+    80002f20:	24c2                	fld	fs1,16(sp)
+    80002f22:	2922                	fld	fs2,8(sp)
+    80002f24:	2982                	fld	fs3,0(sp)
+  acc0 += acc4;
+    80002f26:	04a7f553          	fadd.h	fa0,fa5,fa0
+    80002f2a:	04157553          	fadd.h	fa0,fa0,ft1
+}
+    80002f2e:	6105                	addi	sp,sp,32
+  acc0 += acc4;
+    80002f30:	04057553          	fadd.h	fa0,fa0,ft0
+    80002f34:	04b57553          	fadd.h	fa0,fa0,fa1
+    80002f38:	04c57553          	fadd.h	fa0,fa0,fa2
+    80002f3c:	04d57553          	fadd.h	fa0,fa0,fa3
+    80002f40:	04e57553          	fadd.h	fa0,fa0,fa4
+}
+    80002f44:	8082                	ret
+  for (uint64_t i = 0; i < avl; i += 8) {
+    80002f46:	f4000553          	fmv.h.x	fa0,zero
+}
+    80002f4a:	8082                	ret
+
+0000000080002f4c <init_gemv_data>:
+
+void init_gemv_data(const unsigned long int m_row,
+                    const unsigned long int v_len, double *matrix,
+                    double *vector, double a, double b, double c) {
+  // initialize matrix
+  for (uint64_t i = 0; i < m_row; ++i) {
+    80002f4c:	c531                	beqz	a0,80002f98 <init_gemv_data+0x4c>
+    for (uint64_t j = 0; j < v_len; ++j) {
+    80002f4e:	4881                	li	a7,0
+    80002f50:	4801                	li	a6,0
+    80002f52:	c5a9                	beqz	a1,80002f9c <init_gemv_data+0x50>
+      matrix[i * v_len + j] = a * (double)i + b * (double)j + c;
+    80002f54:	d2387753          	fcvt.d.lu	fa4,a6
+    80002f58:	00389713          	slli	a4,a7,0x3
+    80002f5c:	9732                	add	a4,a4,a2
+    80002f5e:	62a77743          	fmadd.d	fa4,fa4,fa0,fa2
+    for (uint64_t j = 0; j < v_len; ++j) {
+    80002f62:	4781                	li	a5,0
+      matrix[i * v_len + j] = a * (double)i + b * (double)j + c;
+    80002f64:	d227f7d3          	fcvt.d.l	fa5,a5
+    for (uint64_t j = 0; j < v_len; ++j) {
+    80002f68:	0721                	addi	a4,a4,8
+    80002f6a:	0785                	addi	a5,a5,1
+      matrix[i * v_len + j] = a * (double)i + b * (double)j + c;
+    80002f6c:	72b7f7c3          	fmadd.d	fa5,fa5,fa1,fa4
+    80002f70:	fef73c27          	fsd	fa5,-8(a4)
+    for (uint64_t j = 0; j < v_len; ++j) {
+    80002f74:	fef598e3          	bne	a1,a5,80002f64 <init_gemv_data+0x18>
+  for (uint64_t i = 0; i < m_row; ++i) {
+    80002f78:	0805                	addi	a6,a6,1
+    80002f7a:	98ae                	add	a7,a7,a1
+    80002f7c:	fca81ce3          	bne	a6,a0,80002f54 <init_gemv_data+0x8>
+    }
+  }
+
+  // initialize vector
+  for (uint64_t i = 0; i < v_len; ++i) {
+    80002f80:	4781                	li	a5,0
+    vector[i] = a * (double)i + b;
+    80002f82:	d227f7d3          	fcvt.d.l	fa5,a5
+  for (uint64_t i = 0; i < v_len; ++i) {
+    80002f86:	06a1                	addi	a3,a3,8
+    80002f88:	0785                	addi	a5,a5,1
+    vector[i] = a * (double)i + b;
+    80002f8a:	5aa7f7c3          	fmadd.d	fa5,fa5,fa0,fa1
+    80002f8e:	fef6bc27          	fsd	fa5,-8(a3)
+  for (uint64_t i = 0; i < v_len; ++i) {
+    80002f92:	fef598e3          	bne	a1,a5,80002f82 <init_gemv_data+0x36>
+  }
+}
+    80002f96:	8082                	ret
+  for (uint64_t i = 0; i < v_len; ++i) {
+    80002f98:	f5e5                	bnez	a1,80002f80 <init_gemv_data+0x34>
+}
+    80002f9a:	8082                	ret
+    80002f9c:	8082                	ret
+
+0000000080002f9e <clear_reduction_register>:
+//=====================================//
+
+#define SLICE_SIZE 128
+
+void clear_reduction_register() {
+  asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(SLICE_SIZE));
+    80002f9e:	08000793          	li	a5,128
+    80002fa2:	0d97f057          	vsetvli	zero,a5,e64,m2,ta,ma
+  asm volatile("vmv.v.i v16,  0");
+    80002fa6:	5e003857          	vmv.v.i	v16,0
+  asm volatile("vmv.v.i v24,  0");
+    80002faa:	5e003c57          	vmv.v.i	v24,0
+}
+    80002fae:	8082                	ret
+
+0000000080002fb0 <store_slice_results>:
+
+void store_slice_results(double *dest, const unsigned long int slice_height) {
+  double tmp;
+  // round slide
+  asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_height));
+    80002fb0:	0d95f057          	vsetvli	zero,a1,e64,m2,ta,ma
+  asm volatile("vfmv.f.s %0, v24" : "=f"(tmp));
+    80002fb4:	438017d7          	vfmv.f.s	fa5,v24
+  asm volatile("vfslide1down.vf  v16, v24, %0" ::"f"(tmp));
+    80002fb8:	3f87d857          	vfslide1down.vf	v16,v24,fa5
+  // store
+  asm volatile("vse64.v v16, (%0);" ::"r"(dest));
+    80002fbc:	02057827          	vse64.v	v16,(a0)
+}
+    80002fc0:	8082                	ret
+
+0000000080002fc2 <gemv_rowwise_small_than_slice>:
+void gemv_rowwise_small_than_slice(const unsigned long int m_row,
+                                   const unsigned long int v_len,
+                                   double *matrix, double *vector,
+                                   double *dest) {
+  // setup
+  asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(1));
+    80002fc2:	4785                	li	a5,1
+    80002fc4:	0d97f057          	vsetvli	zero,a5,e64,m2,ta,ma
+  asm volatile("vmv.v.i v24,  0");
+    80002fc8:	5e003c57          	vmv.v.i	v24,0
+  asm volatile("vmv.v.i v16,  0");
+    80002fcc:	5e003857          	vmv.v.i	v16,0
+  // load vector
+  asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(v_len));
+    80002fd0:	0d95f057          	vsetvli	zero,a1,e64,m2,ta,ma
+  asm volatile("vle64.v v0, (%0);" ::"r"(vector));
+    80002fd4:	0206f007          	vle64.v	v0,(a3)
+  for (uint64_t i = 0; i < m_row; ++i) {
+    80002fd8:	cd2d                	beqz	a0,80003052 <gemv_rowwise_small_than_slice+0x90>
+    80002fda:	ff870693          	addi	a3,a4,-8
+    80002fde:	00359893          	slli	a7,a1,0x3
+    80002fe2:	4781                	li	a5,0
+      // asm volatile("vse64.v v16, (%0);" ::"r"(_dst_));
+      double tmp;
+      asm volatile("vfmv.f.s %0, v16" : "=f"(tmp));
+      *_dst_ = tmp;
+      // clear reduction register
+      asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(1));
+    80002fe4:	4305                	li	t1,1
+    80002fe6:	a025                	j	8000300e <gemv_rowwise_small_than_slice+0x4c>
+      asm volatile("vle64.v v4, (%0);" ::"r"(_mat_));
+    80002fe8:	02067207          	vle64.v	v4,(a2)
+      asm volatile("vfmul.vv v8, v4, v0");
+    80002fec:	92401457          	vfmul.vv	v8,v4,v0
+      asm volatile("vfredsum.vs v16, v8, v16");
+    80002ff0:	06881857          	vfredusum.vs	v16,v8,v16
+      if (i != 0) {
+    80002ff4:	cb81                	beqz	a5,80003004 <gemv_rowwise_small_than_slice+0x42>
+        asm volatile("vfmv.f.s %0, v24" : "=f"(tmp));
+    80002ff6:	438017d7          	vfmv.f.s	fa5,v24
+        *_dst_ = tmp;
+    80002ffa:	a29c                	fsd	fa5,0(a3)
+        asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(1));
+    80002ffc:	0d937057          	vsetvli	zero,t1,e64,m2,ta,ma
+        asm volatile("vmv.v.i v24,  0");
+    80003000:	5e003c57          	vmv.v.i	v24,0
+  for (uint64_t i = 0; i < m_row; ++i) {
+    80003004:	0785                	addi	a5,a5,1
+    80003006:	06a1                	addi	a3,a3,8
+    80003008:	9646                	add	a2,a2,a7
+    8000300a:	02f50a63          	beq	a0,a5,8000303e <gemv_rowwise_small_than_slice+0x7c>
+    asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(v_len));
+    8000300e:	0d95f057          	vsetvli	zero,a1,e64,m2,ta,ma
+    if (i % 2 == 0) {
+    80003012:	0017f813          	andi	a6,a5,1
+    80003016:	fc0809e3          	beqz	a6,80002fe8 <gemv_rowwise_small_than_slice+0x26>
+      asm volatile("vle64.v v2, (%0);" ::"r"(_mat_));
+    8000301a:	02067107          	vle64.v	v2,(a2)
+      asm volatile("vfmul.vv v6, v2, v0");
+    8000301e:	92201357          	vfmul.vv	v6,v2,v0
+      asm volatile("vfredsum.vs v24, v6, v24");
+    80003022:	066c1c57          	vfredusum.vs	v24,v6,v24
+      asm volatile("vfmv.f.s %0, v16" : "=f"(tmp));
+    80003026:	430017d7          	vfmv.f.s	fa5,v16
+      *_dst_ = tmp;
+    8000302a:	a29c                	fsd	fa5,0(a3)
+      asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(1));
+    8000302c:	0d937057          	vsetvli	zero,t1,e64,m2,ta,ma
+      asm volatile("vmv.v.i v16,  0");
+    80003030:	5e003857          	vmv.v.i	v16,0
+  for (uint64_t i = 0; i < m_row; ++i) {
+    80003034:	0785                	addi	a5,a5,1
+    80003036:	06a1                	addi	a3,a3,8
+    80003038:	9646                	add	a2,a2,a7
+    8000303a:	fcf51ae3          	bne	a0,a5,8000300e <gemv_rowwise_small_than_slice+0x4c>
+    }
+  }
+
+  // store the last value
+  double *_dst_ = dest + m_row - 1;
+    8000303e:	00351793          	slli	a5,a0,0x3
+    80003042:	17e1                	addi	a5,a5,-8
+  if (m_row % 2 == 0) // even
+    80003044:	8905                	andi	a0,a0,1
+  double *_dst_ = dest + m_row - 1;
+    80003046:	973e                	add	a4,a4,a5
+  if (m_row % 2 == 0) // even
+    80003048:	c511                	beqz	a0,80003054 <gemv_rowwise_small_than_slice+0x92>
+    double tmp;
+    asm volatile("vfmv.f.s %0, v24" : "=f"(tmp));
+    *_dst_ = tmp;
+  } else { // odd
+    double tmp;
+    asm volatile("vfmv.f.s %0, v16" : "=f"(tmp));
+    8000304a:	430017d7          	vfmv.f.s	fa5,v16
+    *_dst_ = tmp;
+    8000304e:	a31c                	fsd	fa5,0(a4)
+  }
+}
+    80003050:	8082                	ret
+  double *_dst_ = dest + m_row - 1;
+    80003052:	1761                	addi	a4,a4,-8
+    asm volatile("vfmv.f.s %0, v24" : "=f"(tmp));
+    80003054:	438017d7          	vfmv.f.s	fa5,v24
+    *_dst_ = tmp;
+    80003058:	a31c                	fsd	fa5,0(a4)
+}
+    8000305a:	8082                	ret
+
+000000008000305c <gemv_rowwise_kernel_slice>:
+
+void gemv_rowwise_kernel_slice(const unsigned long int v_len,
+                               const unsigned long int slice_width,
+                               const unsigned long int slice_height,
+                               double *matrix, double *vector) {
+  asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_width));
+    8000305c:	0d95f057          	vsetvli	zero,a1,e64,m2,ta,ma
+  // load vector
+  asm volatile("vle64.v v0, (%0);" ::"r"(vector));
+    80003060:	02077007          	vle64.v	v0,(a4)
+
+  // for each row in slice
+  for (uint64_t i = 0; i < slice_height; ++i) {
+    80003064:	c225                	beqz	a2,800030c4 <gemv_rowwise_kernel_slice+0x68>
+    80003066:	050e                	slli	a0,a0,0x3
+    80003068:	4781                	li	a5,0
+    8000306a:	a839                	j	80003088 <gemv_rowwise_kernel_slice+0x2c>
+    asm volatile("vle64.v v4, (%0);" ::"r"(_mat_));
+    // multiply with vector
+    asm volatile("vfmul.vv v8, v4, v0");
+    if (i % 2 == 0) {
+      // round slide
+      asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_height));
+    8000306c:	0d967057          	vsetvli	zero,a2,e64,m2,ta,ma
+      asm volatile("vfmv.f.s %0, v24" : "=f"(tmp));
+    80003070:	438017d7          	vfmv.f.s	fa5,v24
+      asm volatile("vfslide1down.vf  v16, v24, %0" ::"f"(tmp));
+    80003074:	3f87d857          	vfslide1down.vf	v16,v24,fa5
+      // reduction
+      asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_width));
+    80003078:	0d95f057          	vsetvli	zero,a1,e64,m2,ta,ma
+      asm volatile("vfredsum.vs v16, v8, v16");
+    8000307c:	06881857          	vfredusum.vs	v16,v8,v16
+  for (uint64_t i = 0; i < slice_height; ++i) {
+    80003080:	0785                	addi	a5,a5,1
+    80003082:	96aa                	add	a3,a3,a0
+    80003084:	02f60963          	beq	a2,a5,800030b6 <gemv_rowwise_kernel_slice+0x5a>
+    asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_width));
+    80003088:	0d95f057          	vsetvli	zero,a1,e64,m2,ta,ma
+    asm volatile("vle64.v v4, (%0);" ::"r"(_mat_));
+    8000308c:	0206f207          	vle64.v	v4,(a3)
+    asm volatile("vfmul.vv v8, v4, v0");
+    80003090:	92401457          	vfmul.vv	v8,v4,v0
+    if (i % 2 == 0) {
+    80003094:	0017f713          	andi	a4,a5,1
+    80003098:	db71                	beqz	a4,8000306c <gemv_rowwise_kernel_slice+0x10>
+    } else {
+      // round slide
+      asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_height));
+    8000309a:	0d967057          	vsetvli	zero,a2,e64,m2,ta,ma
+      asm volatile("vfmv.f.s %0, v16" : "=f"(tmp));
+    8000309e:	430017d7          	vfmv.f.s	fa5,v16
+      asm volatile("vfslide1down.vf  v24, v16, %0" ::"f"(tmp));
+    800030a2:	3f07dc57          	vfslide1down.vf	v24,v16,fa5
+      // reduction
+      asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_width));
+    800030a6:	0d95f057          	vsetvli	zero,a1,e64,m2,ta,ma
+      asm volatile("vfredsum.vs v24, v8, v24");
+    800030aa:	068c1c57          	vfredusum.vs	v24,v8,v24
+  for (uint64_t i = 0; i < slice_height; ++i) {
+    800030ae:	0785                	addi	a5,a5,1
+    800030b0:	96aa                	add	a3,a3,a0
+    800030b2:	fcf61be3          	bne	a2,a5,80003088 <gemv_rowwise_kernel_slice+0x2c>
+    }
+  }
+
+  if (slice_height % 2) {
+    800030b6:	00167793          	andi	a5,a2,1
+    800030ba:	c789                	beqz	a5,800030c4 <gemv_rowwise_kernel_slice+0x68>
+    asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_height));
+    800030bc:	0d967057          	vsetvli	zero,a2,e64,m2,ta,ma
+    asm volatile("vmv.v.v v24, v16");
+    800030c0:	5e080c57          	vmv.v.v	v24,v16
+  }
+}
+    800030c4:	8082                	ret
+
+00000000800030c6 <gemv_rowwise>:
+
+void gemv_rowwise(const unsigned long int m_row, const unsigned long int v_len,
+                  double *matrix, double *vector, double *dest) {
+  // when matrix is samller than a slice
+  if (v_len <= SLICE_SIZE) {
+    800030c6:	08000793          	li	a5,128
+    800030ca:	1cb7f163          	bgeu	a5,a1,8000328c <gemv_rowwise+0x1c6>
+                  double *matrix, double *vector, double *dest) {
+    800030ce:	7159                	addi	sp,sp,-112
+    800030d0:	f0a2                	sd	s0,96(sp)
+    800030d2:	eca6                	sd	s1,88(sp)
+    800030d4:	e8ca                	sd	s2,80(sp)
+    800030d6:	e4ce                	sd	s3,72(sp)
+    800030d8:	e0d2                	sd	s4,64(sp)
+    800030da:	fc56                	sd	s5,56(sp)
+    800030dc:	f85a                	sd	s6,48(sp)
+    800030de:	f45e                	sd	s7,40(sp)
+    800030e0:	f486                	sd	ra,104(sp)
+    gemv_rowwise_small_than_slice(m_row, v_len, matrix, vector, dest);
+    return;
+  }
+
+  uint64_t num_slice_row = m_row / SLICE_SIZE;
+    800030e2:	00755b93          	srli	s7,a0,0x7
+    800030e6:	8b2e                	mv	s6,a1
+    800030e8:	89b2                	mv	s3,a2
+    800030ea:	8936                	mv	s2,a3
+    800030ec:	84ba                	mv	s1,a4
+  uint64_t rest_row = m_row % SLICE_SIZE;
+    800030ee:	07f57413          	andi	s0,a0,127
+  uint64_t num_slice_col = v_len / SLICE_SIZE;
+    800030f2:	0075da13          	srli	s4,a1,0x7
+  uint64_t rest_col = v_len % SLICE_SIZE;
+    800030f6:	07f5fa93          	andi	s5,a1,127
+
+  // each slice row
+  for (uint64_t i = 0; i < num_slice_row; ++i) {
+    800030fa:	0c0b8163          	beqz	s7,800031bc <gemv_rowwise+0xf6>
+    }
+    // margin slice
+    if (rest_col > 0) {
+      double *_mat_ =
+          matrix + i * SLICE_SIZE * v_len + num_slice_col * SLICE_SIZE;
+      double *_vec_ = vector + num_slice_col * SLICE_SIZE;
+    800030fe:	00aa1f13          	slli	t5,s4,0xa
+    80003102:	00a59f93          	slli	t6,a1,0xa
+    80003106:	01e683b3          	add	t2,a3,t5
+    8000310a:	8eba                	mv	t4,a4
+    8000310c:	88b6                	mv	a7,a3
+    8000310e:	058e                	slli	a1,a1,0x3
+    80003110:	4e01                	li	t3,0
+  for (uint64_t i = 0; i < num_slice_row; ++i) {
+    80003112:	4301                	li	t1,0
+  asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(SLICE_SIZE));
+    80003114:	08000293          	li	t0,128
+  asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_width));
+    80003118:	08000793          	li	a5,128
+  asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(SLICE_SIZE));
+    8000311c:	0d92f057          	vsetvli	zero,t0,e64,m2,ta,ma
+  asm volatile("vmv.v.i v16,  0");
+    80003120:	5e003857          	vmv.v.i	v16,0
+  asm volatile("vmv.v.i v24,  0");
+    80003124:	5e003c57          	vmv.v.i	v24,0
+    for (uint64_t j = 0; j < num_slice_col; ++j) {
+    80003128:	4801                	li	a6,0
+    8000312a:	00ae1513          	slli	a0,t3,0xa
+  asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_width));
+    8000312e:	0d97f057          	vsetvli	zero,a5,e64,m2,ta,ma
+      double *_vec_ = vector + j * SLICE_SIZE;
+    80003132:	01150733          	add	a4,a0,a7
+  asm volatile("vle64.v v0, (%0);" ::"r"(vector));
+    80003136:	02077007          	vle64.v	v0,(a4)
+  for (uint64_t i = 0; i < slice_height; ++i) {
+    8000313a:	4701                	li	a4,0
+    8000313c:	013506b3          	add	a3,a0,s3
+    80003140:	a839                	j	8000315e <gemv_rowwise+0x98>
+      asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_height));
+    80003142:	0d97f057          	vsetvli	zero,a5,e64,m2,ta,ma
+      asm volatile("vfmv.f.s %0, v24" : "=f"(tmp));
+    80003146:	438017d7          	vfmv.f.s	fa5,v24
+      asm volatile("vfslide1down.vf  v16, v24, %0" ::"f"(tmp));
+    8000314a:	3f87d857          	vfslide1down.vf	v16,v24,fa5
+      asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_width));
+    8000314e:	0d97f057          	vsetvli	zero,a5,e64,m2,ta,ma
+      asm volatile("vfredsum.vs v16, v8, v16");
+    80003152:	06881857          	vfredusum.vs	v16,v8,v16
+  for (uint64_t i = 0; i < slice_height; ++i) {
+    80003156:	0705                	addi	a4,a4,1
+    80003158:	96ae                	add	a3,a3,a1
+    8000315a:	02f70963          	beq	a4,a5,8000318c <gemv_rowwise+0xc6>
+    asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_width));
+    8000315e:	0d97f057          	vsetvli	zero,a5,e64,m2,ta,ma
+    asm volatile("vle64.v v4, (%0);" ::"r"(_mat_));
+    80003162:	0206f207          	vle64.v	v4,(a3)
+    asm volatile("vfmul.vv v8, v4, v0");
+    80003166:	92401457          	vfmul.vv	v8,v4,v0
+    if (i % 2 == 0) {
+    8000316a:	00177613          	andi	a2,a4,1
+    8000316e:	da71                	beqz	a2,80003142 <gemv_rowwise+0x7c>
+      asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_height));
+    80003170:	0d97f057          	vsetvli	zero,a5,e64,m2,ta,ma
+      asm volatile("vfmv.f.s %0, v16" : "=f"(tmp));
+    80003174:	430017d7          	vfmv.f.s	fa5,v16
+      asm volatile("vfslide1down.vf  v24, v16, %0" ::"f"(tmp));
+    80003178:	3f07dc57          	vfslide1down.vf	v24,v16,fa5
+      asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_width));
+    8000317c:	0d97f057          	vsetvli	zero,a5,e64,m2,ta,ma
+      asm volatile("vfredsum.vs v24, v8, v24");
+    80003180:	068c1c57          	vfredusum.vs	v24,v8,v24
+  for (uint64_t i = 0; i < slice_height; ++i) {
+    80003184:	0705                	addi	a4,a4,1
+    80003186:	96ae                	add	a3,a3,a1
+    80003188:	fcf71be3          	bne	a4,a5,8000315e <gemv_rowwise+0x98>
+    for (uint64_t j = 0; j < num_slice_col; ++j) {
+    8000318c:	0805                	addi	a6,a6,1
+    8000318e:	40050513          	addi	a0,a0,1024
+    80003192:	f90a1ee3          	bne	s4,a6,8000312e <gemv_rowwise+0x68>
+    if (rest_col > 0) {
+    80003196:	0a0a9163          	bnez	s5,80003238 <gemv_rowwise+0x172>
+  asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_height));
+    8000319a:	0d97f057          	vsetvli	zero,a5,e64,m2,ta,ma
+  asm volatile("vfmv.f.s %0, v24" : "=f"(tmp));
+    8000319e:	438017d7          	vfmv.f.s	fa5,v24
+  asm volatile("vfslide1down.vf  v16, v24, %0" ::"f"(tmp));
+    800031a2:	3f87d857          	vfslide1down.vf	v16,v24,fa5
+  asm volatile("vse64.v v16, (%0);" ::"r"(dest));
+    800031a6:	020ef827          	vse64.v	v16,(t4)
+  for (uint64_t i = 0; i < num_slice_row; ++i) {
+    800031aa:	0305                	addi	t1,t1,1
+    800031ac:	400e8e93          	addi	t4,t4,1024
+    800031b0:	9f7e                	add	t5,t5,t6
+    800031b2:	9e5a                	add	t3,t3,s6
+    800031b4:	41f888b3          	sub	a7,a7,t6
+    800031b8:	f66b92e3          	bne	s7,t1,8000311c <gemv_rowwise+0x56>
+    double *_dst_ = dest + i * SLICE_SIZE;
+    store_slice_results(_dst_, SLICE_SIZE);
+  }
+
+  // margin slice row
+  if (rest_row > 0) {
+    800031bc:	c03d                	beqz	s0,80003222 <gemv_rowwise+0x15c>
+    800031be:	f062                	sd	s8,32(sp)
+    800031c0:	ec66                	sd	s9,24(sp)
+    800031c2:	e86a                	sd	s10,16(sp)
+    800031c4:	e46e                	sd	s11,8(sp)
+  asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(SLICE_SIZE));
+    800031c6:	08000793          	li	a5,128
+    800031ca:	0d97f057          	vsetvli	zero,a5,e64,m2,ta,ma
+  asm volatile("vmv.v.i v16,  0");
+    800031ce:	5e003857          	vmv.v.i	v16,0
+  asm volatile("vmv.v.i v24,  0");
+    800031d2:	5e003c57          	vmv.v.i	v24,0
+    // clear reduction sum register file
+    clear_reduction_register();
+    // each bottom slice
+    for (uint64_t j = 0; j < num_slice_col; ++j) {
+      double *_mat_ =
+          matrix + num_slice_row * SLICE_SIZE * v_len + j * SLICE_SIZE;
+    800031d6:	037b0d33          	mul	s10,s6,s7
+    800031da:	8dca                	mv	s11,s2
+    for (uint64_t j = 0; j < num_slice_col; ++j) {
+    800031dc:	4c81                	li	s9,0
+    800031de:	00ad1c13          	slli	s8,s10,0xa
+    800031e2:	9c4e                	add	s8,s8,s3
+      double *_vec_ = vector + j * SLICE_SIZE;
+      gemv_rowwise_kernel_slice(v_len, SLICE_SIZE, rest_row, _mat_, _vec_);
+    800031e4:	876e                	mv	a4,s11
+    800031e6:	86e2                	mv	a3,s8
+    800031e8:	8622                	mv	a2,s0
+    800031ea:	08000593          	li	a1,128
+    800031ee:	855a                	mv	a0,s6
+    for (uint64_t j = 0; j < num_slice_col; ++j) {
+    800031f0:	0c85                	addi	s9,s9,1
+      gemv_rowwise_kernel_slice(v_len, SLICE_SIZE, rest_row, _mat_, _vec_);
+    800031f2:	e6bff0ef          	jal	8000305c <gemv_rowwise_kernel_slice>
+    for (uint64_t j = 0; j < num_slice_col; ++j) {
+    800031f6:	400c0c13          	addi	s8,s8,1024
+    800031fa:	400d8d93          	addi	s11,s11,1024
+    800031fe:	ff9a13e3          	bne	s4,s9,800031e4 <gemv_rowwise+0x11e>
+    }
+    // margin slice
+    if (rest_col > 0) {
+    80003202:	080a9663          	bnez	s5,8000328e <gemv_rowwise+0x1c8>
+  asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_height));
+    80003206:	0d947057          	vsetvli	zero,s0,e64,m2,ta,ma
+  asm volatile("vfmv.f.s %0, v24" : "=f"(tmp));
+    8000320a:	438017d7          	vfmv.f.s	fa5,v24
+  asm volatile("vfslide1down.vf  v16, v24, %0" ::"f"(tmp));
+    8000320e:	3f87d857          	vfslide1down.vf	v16,v24,fa5
+                      num_slice_col * SLICE_SIZE;
+      double *_vec_ = vector + num_slice_col * SLICE_SIZE;
+      gemv_rowwise_kernel_slice(v_len, rest_col, rest_row, _mat_, _vec_);
+    }
+    // store dest vector value
+    double *_dst_ = dest + num_slice_row * SLICE_SIZE;
+    80003212:	0baa                	slli	s7,s7,0xa
+    80003214:	94de                	add	s1,s1,s7
+  asm volatile("vse64.v v16, (%0);" ::"r"(dest));
+    80003216:	0204f827          	vse64.v	v16,(s1)
+    8000321a:	7c02                	ld	s8,32(sp)
+    8000321c:	6ce2                	ld	s9,24(sp)
+    8000321e:	6d42                	ld	s10,16(sp)
+    80003220:	6da2                	ld	s11,8(sp)
+    store_slice_results(_dst_, rest_row);
+  }
+}
+    80003222:	70a6                	ld	ra,104(sp)
+    80003224:	7406                	ld	s0,96(sp)
+    80003226:	64e6                	ld	s1,88(sp)
+    80003228:	6946                	ld	s2,80(sp)
+    8000322a:	69a6                	ld	s3,72(sp)
+    8000322c:	6a06                	ld	s4,64(sp)
+    8000322e:	7ae2                	ld	s5,56(sp)
+    80003230:	7b42                	ld	s6,48(sp)
+    80003232:	7ba2                	ld	s7,40(sp)
+    80003234:	6165                	addi	sp,sp,112
+    80003236:	8082                	ret
+  asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_width));
+    80003238:	0d9af057          	vsetvli	zero,s5,e64,m2,ta,ma
+  asm volatile("vle64.v v0, (%0);" ::"r"(vector));
+    8000323c:	0203f007          	vle64.v	v0,(t2)
+  for (uint64_t i = 0; i < slice_height; ++i) {
+    80003240:	4701                	li	a4,0
+    80003242:	01e986b3          	add	a3,s3,t5
+    80003246:	a839                	j	80003264 <gemv_rowwise+0x19e>
+      asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_height));
+    80003248:	0d97f057          	vsetvli	zero,a5,e64,m2,ta,ma
+      asm volatile("vfmv.f.s %0, v24" : "=f"(tmp));
+    8000324c:	438017d7          	vfmv.f.s	fa5,v24
+      asm volatile("vfslide1down.vf  v16, v24, %0" ::"f"(tmp));
+    80003250:	3f87d857          	vfslide1down.vf	v16,v24,fa5
+      asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_width));
+    80003254:	0d9af057          	vsetvli	zero,s5,e64,m2,ta,ma
+      asm volatile("vfredsum.vs v16, v8, v16");
+    80003258:	06881857          	vfredusum.vs	v16,v8,v16
+  for (uint64_t i = 0; i < slice_height; ++i) {
+    8000325c:	0705                	addi	a4,a4,1
+    8000325e:	96ae                	add	a3,a3,a1
+    80003260:	f2f70de3          	beq	a4,a5,8000319a <gemv_rowwise+0xd4>
+    asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_width));
+    80003264:	0d9af057          	vsetvli	zero,s5,e64,m2,ta,ma
+    asm volatile("vle64.v v4, (%0);" ::"r"(_mat_));
+    80003268:	0206f207          	vle64.v	v4,(a3)
+    asm volatile("vfmul.vv v8, v4, v0");
+    8000326c:	92401457          	vfmul.vv	v8,v4,v0
+    if (i % 2 == 0) {
+    80003270:	00177613          	andi	a2,a4,1
+    80003274:	da71                	beqz	a2,80003248 <gemv_rowwise+0x182>
+      asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_height));
+    80003276:	0d97f057          	vsetvli	zero,a5,e64,m2,ta,ma
+      asm volatile("vfmv.f.s %0, v16" : "=f"(tmp));
+    8000327a:	430017d7          	vfmv.f.s	fa5,v16
+      asm volatile("vfslide1down.vf  v24, v16, %0" ::"f"(tmp));
+    8000327e:	3f07dc57          	vfslide1down.vf	v24,v16,fa5
+      asm volatile("vsetvli zero, %0, e64, m2, ta, ma" ::"r"(slice_width));
+    80003282:	0d9af057          	vsetvli	zero,s5,e64,m2,ta,ma
+      asm volatile("vfredsum.vs v24, v8, v24");
+    80003286:	068c1c57          	vfredusum.vs	v24,v8,v24
+    8000328a:	bfc9                	j	8000325c <gemv_rowwise+0x196>
+    gemv_rowwise_small_than_slice(m_row, v_len, matrix, vector, dest);
+    8000328c:	bb1d                	j	80002fc2 <gemv_rowwise_small_than_slice>
+      double *_mat_ = matrix + num_slice_row * SLICE_SIZE * v_len +
+    8000328e:	014d06b3          	add	a3,s10,s4
+      double *_vec_ = vector + num_slice_col * SLICE_SIZE;
+    80003292:	00aa1713          	slli	a4,s4,0xa
+      double *_mat_ = matrix + num_slice_row * SLICE_SIZE * v_len +
+    80003296:	06aa                	slli	a3,a3,0xa
+      gemv_rowwise_kernel_slice(v_len, rest_col, rest_row, _mat_, _vec_);
+    80003298:	974a                	add	a4,a4,s2
+    8000329a:	96ce                	add	a3,a3,s3
+    8000329c:	8622                	mv	a2,s0
+    8000329e:	85d6                	mv	a1,s5
+    800032a0:	855a                	mv	a0,s6
+    800032a2:	dbbff0ef          	jal	8000305c <gemv_rowwise_kernel_slice>
+    800032a6:	b785                	j	80003206 <gemv_rowwise+0x140>
+
+00000000800032a8 <gemv_verify>:
+
+int gemv_verify(const unsigned long int m_row, const unsigned long int v_len,
+                double *matrix, double *vector, double *dest) {
+  for (uint64_t i = 0; i < m_row; ++i) {
+    800032a8:	c925                	beqz	a0,80003318 <gemv_verify+0x70>
+                double *matrix, double *vector, double *dest) {
+    800032aa:	1141                	addi	sp,sp,-16
+    800032ac:	00359893          	slli	a7,a1,0x3
+    800032b0:	e022                	sd	s0,0(sp)
+    800032b2:	e406                	sd	ra,8(sp)
+    800032b4:	98b6                	add	a7,a7,a3
+  for (uint64_t i = 0; i < m_row; ++i) {
+    800032b6:	4301                	li	t1,0
+    800032b8:	4401                	li	s0,0
+    double res = dest[i];
+    800032ba:	2310                	fld	fa2,0(a4)
+    double golden = 0;
+    800032bc:	f20007d3          	fmv.d.x	fa5,zero
+    for (uint64_t j = 0; j < v_len; ++j) {
+    800032c0:	cd91                	beqz	a1,800032dc <gemv_verify+0x34>
+    800032c2:	00331813          	slli	a6,t1,0x3
+    800032c6:	9832                	add	a6,a6,a2
+    800032c8:	87b6                	mv	a5,a3
+      golden = golden + matrix[i * v_len + j] * vector[j];
+    800032ca:	00083687          	fld	fa3,0(a6)
+    800032ce:	2398                	fld	fa4,0(a5)
+    for (uint64_t j = 0; j < v_len; ++j) {
+    800032d0:	07a1                	addi	a5,a5,8
+    800032d2:	0821                	addi	a6,a6,8
+      golden = golden + matrix[i * v_len + j] * vector[j];
+    800032d4:	7ae6f7c3          	fmadd.d	fa5,fa3,fa4,fa5
+    for (uint64_t j = 0; j < v_len; ++j) {
+    800032d8:	ff1799e3          	bne	a5,a7,800032ca <gemv_verify+0x22>
+    }
+    if (golden != res) {
+    800032dc:	a2f627d3          	feq.d	a5,fa2,fa5
+    800032e0:	cb99                	beqz	a5,800032f6 <gemv_verify+0x4e>
+  for (uint64_t i = 0; i < m_row; ++i) {
+    800032e2:	0405                	addi	s0,s0,1
+    800032e4:	0721                	addi	a4,a4,8
+    800032e6:	932e                	add	t1,t1,a1
+    800032e8:	fc8519e3          	bne	a0,s0,800032ba <gemv_verify+0x12>
+             res, golden);
+      return i;
+    }
+  }
+  return 0;
+}
+    800032ec:	60a2                	ld	ra,8(sp)
+    800032ee:	6402                	ld	s0,0(sp)
+  return 0;
+    800032f0:	4501                	li	a0,0
+}
+    800032f2:	0141                	addi	sp,sp,16
+    800032f4:	8082                	ret
+      printf("Sorry, wrong value! at index %d, result = %f, golden = %f \n", i,
+    800032f6:	e20786d3          	fmv.x.d	a3,fa5
+    800032fa:	e2060653          	fmv.x.d	a2,fa2
+    800032fe:	85a2                	mv	a1,s0
+    80003300:	00000517          	auipc	a0,0x0
+    80003304:	4a050513          	addi	a0,a0,1184 # 800037a0 <main+0x33c>
+    80003308:	deeff0ef          	jal	800028f6 <printf>
+}
+    8000330c:	60a2                	ld	ra,8(sp)
+      return i;
+    8000330e:	0004051b          	sext.w	a0,s0
+}
+    80003312:	6402                	ld	s0,0(sp)
+    80003314:	0141                	addi	sp,sp,16
+    80003316:	8082                	ret
+  return 0;
+    80003318:	4501                	li	a0,0
+}
+    8000331a:	8082                	ret
+
+000000008000331c <spmv_csr_idx32>:
+#include <riscv_vector.h>
+
+void spmv_csr_idx32(int32_t N_ROW, int32_t *CSR_PROW, int32_t *CSR_INDEX,
+                    double *CSR_DATA, double *IN_VEC, double *OUT_VEC) {
+  /* printf("Do spmv\n"); */
+  for (int i = 0; i < N_ROW; ++i) {
+    8000331c:	08a05263          	blez	a0,800033a0 <spmv_csr_idx32+0x84>
+    80003320:	050a                	slli	a0,a0,0x2
+                    double *CSR_DATA, double *IN_VEC, double *OUT_VEC) {
+    80003322:	1141                	addi	sp,sp,-16
+    80003324:	8e2e                	mv	t3,a1
+    80003326:	8ebe                	mv	t4,a5
+    80003328:	00a58f33          	add	t5,a1,a0
+    int32_t len = CSR_PROW[i + 1] - CSR_PROW[i];
+    8000332c:	000e2583          	lw	a1,0(t3)
+    80003330:	004e2783          	lw	a5,4(t3)
+    double *data = CSR_DATA + CSR_PROW[i];
+    80003334:	00359893          	slli	a7,a1,0x3
+    int32_t len = CSR_PROW[i + 1] - CSR_PROW[i];
+    80003338:	40b7853b          	subw	a0,a5,a1
+    int32_t *index = CSR_INDEX + CSR_PROW[i];
+    8000333c:	058a                	slli	a1,a1,0x2
+
+    // clear register file
+
+    volatile size_t maxvl = __riscv_vsetvl_e64m8(len);
+    8000333e:	05b57857          	vsetvli	a6,a0,e64,m8,ta,mu
+    int32_t len = CSR_PROW[i + 1] - CSR_PROW[i];
+    80003342:	87aa                	mv	a5,a0
+    double *data = CSR_DATA + CSR_PROW[i];
+    80003344:	98b6                	add	a7,a7,a3
+    int32_t *index = CSR_INDEX + CSR_PROW[i];
+    80003346:	95b2                	add	a1,a1,a2
+    volatile size_t maxvl = __riscv_vsetvl_e64m8(len);
+    80003348:	e042                	sd	a6,0(sp)
+    asm volatile("vmv.v.i v24,  0");
+    8000334a:	5e003c57          	vmv.v.i	v24,0
+
+    double dbg = 0;
+    while (len) {
+    8000334e:	c905                	beqz	a0,8000337e <spmv_csr_idx32+0x62>
+      volatile size_t slice_size = __riscv_vsetvl_e64m8(len);
+    80003350:	e442                	sd	a6,8(sp)
+    80003352:	a021                	j	8000335a <spmv_csr_idx32+0x3e>
+    80003354:	05b7f557          	vsetvli	a0,a5,e64,m8,ta,mu
+    80003358:	e42a                	sd	a0,8(sp)
+      asm volatile("vle64.v v8, (%0)" ::"r"(data));          // fetch entries
+    8000335a:	0208f407          	vle64.v	v8,(a7)
+      asm volatile("vle32.v v16, (%0)" ::"r"(index));         // fetch indices
+    8000335e:	0205e807          	vle32.v	v16,(a1)
+      asm volatile("vloxei32.v v0, (%0), v16" ::"r"(IN_VEC)); // load data
+    80003362:	0f076007          	vloxei32.v	v0,(a4),v16
+      asm volatile("vfmacc.vv v24, v8, v0");      // vector multiply
+    80003366:	b2041c57          	vfmacc.vv	v24,v8,v0
+      /* 		 ); */
+
+      /* 	} */
+      /* } */
+
+      len = len - slice_size;
+    8000336a:	6322                	ld	t1,8(sp)
+      data = data + slice_size;
+    8000336c:	6822                	ld	a6,8(sp)
+      index = index + slice_size;
+    8000336e:	6522                	ld	a0,8(sp)
+      len = len - slice_size;
+    80003370:	406787bb          	subw	a5,a5,t1
+      data = data + slice_size;
+    80003374:	080e                	slli	a6,a6,0x3
+      index = index + slice_size;
+    80003376:	050a                	slli	a0,a0,0x2
+      data = data + slice_size;
+    80003378:	98c2                	add	a7,a7,a6
+      index = index + slice_size;
+    8000337a:	95aa                	add	a1,a1,a0
+    while (len) {
+    8000337c:	ffe1                	bnez	a5,80003354 <spmv_csr_idx32+0x38>
+    }
+
+    double tmp;
+    asm volatile("vsetvli x0, %0, e64, m8, ta, ma"::"r"(maxvl));
+    8000337e:	6782                	ld	a5,0(sp)
+    80003380:	0db7f057          	vsetvli	zero,a5,e64,m8,ta,ma
+    asm volatile("vmv.v.i v8, 0");
+    80003384:	5e003457          	vmv.v.i	v8,0
+    asm volatile("vfredusum.vs v24, v24, v8"); // reduction
+    80003388:	07841c57          	vfredusum.vs	v24,v24,v8
+    asm volatile("vfmv.f.s %0, v24" : "=f"(tmp));
+    8000338c:	438017d7          	vfmv.f.s	fa5,v24
+    OUT_VEC[i] = tmp;
+    80003390:	00feb027          	fsd	fa5,0(t4)
+  for (int i = 0; i < N_ROW; ++i) {
+    80003394:	0e11                	addi	t3,t3,4
+    80003396:	0ea1                	addi	t4,t4,8
+    80003398:	f9ee1ae3          	bne	t3,t5,8000332c <spmv_csr_idx32+0x10>
+  }
+  /* printf("Verifying\n"); */
+  //spmv_verify(N_ROW, CSR_PROW, CSR_INDEX, CSR_DATA, IN_VEC, OUT_VEC);
+}
+    8000339c:	0141                	addi	sp,sp,16
+    8000339e:	8082                	ret
+    800033a0:	8082                	ret
+
+00000000800033a2 <spmv_verify>:
+
+int spmv_verify(int32_t N_ROW, int32_t *CSR_PROW, int32_t *CSR_INDEX,
+                double *CSR_DATA, double *IN_VEC, double *OUT_VEC) {
+  for (int32_t i = 0; i < N_ROW; ++i) {
+    800033a2:	06a05963          	blez	a0,80003414 <spmv_verify+0x72>
+    800033a6:	4f01                	li	t5,0
+    double res = OUT_VEC[i];
+
+    int32_t len = CSR_PROW[i + 1] - CSR_PROW[i];
+    800033a8:	0005a303          	lw	t1,0(a1)
+    800033ac:	0045ae83          	lw	t4,4(a1)
+    double res = OUT_VEC[i];
+    800033b0:	0007bf83          	ld	t6,0(a5)
+    int32_t len = CSR_PROW[i + 1] - CSR_PROW[i];
+    800033b4:	406e8ebb          	subw	t4,t4,t1
+    double *data = CSR_DATA + CSR_PROW[i];
+    int32_t *index = CSR_INDEX + CSR_PROW[i];
+
+    double golden = 0;
+    for (int32_t j = 0; j < len; ++j) {
+    800033b8:	07d05063          	blez	t4,80003418 <spmv_verify+0x76>
+    800033bc:	9e9a                	add	t4,t4,t1
+    800033be:	00231893          	slli	a7,t1,0x2
+    800033c2:	0e8a                	slli	t4,t4,0x2
+    800033c4:	030e                	slli	t1,t1,0x3
+    double golden = 0;
+    800033c6:	00000e13          	li	t3,0
+    800033ca:	98b2                	add	a7,a7,a2
+    800033cc:	9336                	add	t1,t1,a3
+    800033ce:	9eb2                	add	t4,t4,a2
+      int32_t idx = index[j] / sizeof(double);
+    800033d0:	0008a803          	lw	a6,0(a7)
+      double next = golden + data[j] * IN_VEC[idx];
+    800033d4:	00033707          	fld	fa4,0(t1)
+    800033d8:	f20e06d3          	fmv.d.x	fa3,t3
+    800033dc:	ff887813          	andi	a6,a6,-8
+    800033e0:	983a                	add	a6,a6,a4
+    800033e2:	00083787          	fld	fa5,0(a6)
+    for (int32_t j = 0; j < len; ++j) {
+    800033e6:	0891                	addi	a7,a7,4
+    800033e8:	0321                	addi	t1,t1,8
+      double next = golden + data[j] * IN_VEC[idx];
+    800033ea:	6af777c3          	fmadd.d	fa5,fa4,fa5,fa3
+    800033ee:	e2078e53          	fmv.x.d	t3,fa5
+    for (int32_t j = 0; j < len; ++j) {
+    800033f2:	fd1e9fe3          	bne	t4,a7,800033d0 <spmv_verify+0x2e>
+      /* printf("index:%d, data: %lx, vec: %lx %lx\n", idx, *(uint64_t*)(&data[j]), *(uint64_t*)(&IN_VEC[idx]), */
+      /* 	     *(uint64_t*)(&next)); */
+      golden = next;
+
+    }
+    if ((float)golden != (float)res) {
+    800033f6:	4017f753          	fcvt.s.d	fa4,fa5
+    800033fa:	f20f87d3          	fmv.d.x	fa5,t6
+    800033fe:	4017f7d3          	fcvt.s.d	fa5,fa5
+    80003402:	a0e7a853          	feq.s	a6,fa5,fa4
+    80003406:	00080e63          	beqz	a6,80003422 <spmv_verify+0x80>
+  for (int32_t i = 0; i < N_ROW; ++i) {
+    8000340a:	2f05                	addiw	t5,t5,1
+    8000340c:	07a1                	addi	a5,a5,8
+    8000340e:	0591                	addi	a1,a1,4
+    80003410:	f9e51ce3          	bne	a0,t5,800033a8 <spmv_verify+0x6>
+      exit(1);
+      return i;
+    }
+  }
+  return 0;
+}
+    80003414:	4501                	li	a0,0
+    80003416:	8082                	ret
+    for (int32_t j = 0; j < len; ++j) {
+    80003418:	f0000753          	fmv.w.x	fa4,zero
+    double golden = 0;
+    8000341c:	00000e13          	li	t3,0
+    80003420:	bfe9                	j	800033fa <spmv_verify+0x58>
+                double *CSR_DATA, double *IN_VEC, double *OUT_VEC) {
+    80003422:	1141                	addi	sp,sp,-16
+      printf("Sorry, wrong value! at index %d, result = %lx, golden = %lx \n", i,
+    80003424:	86f2                	mv	a3,t3
+    80003426:	867e                	mv	a2,t6
+    80003428:	85fa                	mv	a1,t5
+    8000342a:	00000517          	auipc	a0,0x0
+    8000342e:	3b650513          	addi	a0,a0,950 # 800037e0 <main+0x37c>
+                double *CSR_DATA, double *IN_VEC, double *OUT_VEC) {
+    80003432:	e406                	sd	ra,8(sp)
+      printf("Sorry, wrong value! at index %d, result = %lx, golden = %lx \n", i,
+    80003434:	cc2ff0ef          	jal	800028f6 <printf>
+      exit(1);
+    80003438:	4505                	li	a0,1
+    8000343a:	c06ff0ef          	jal	80002840 <exit>
+
+000000008000343e <similarity_check>:
+
+int *__dummy__errno__ptr__;
+
+// Floating-point similarity check with threshold
+int similarity_check(double a, double b, double threshold) {
+  double diff = a - b;
+    8000343e:	0ab57553          	fsub.d	fa0,fa0,fa1
+  if (FABS(diff) > threshold)
+    80003442:	22a52553          	fabs.d	fa0,fa0
+    return 0;
+  else
+    return 1;
+}
+    80003446:	a2c50553          	fle.d	a0,fa0,fa2
+    8000344a:	8082                	ret
+
+000000008000344c <similarity_check_32b>:
+int similarity_check_32b(float a, float b, float threshold) {
+  float diff = a - b;
+    8000344c:	08b57553          	fsub.s	fa0,fa0,fa1
+  if (FABS(diff) > threshold)
+    80003450:	20a52553          	fabs.s	fa0,fa0
+    return 0;
+  else
+    return 1;
+}
+    80003454:	a0c50553          	fle.s	a0,fa0,fa2
+    80003458:	8082                	ret
+
+000000008000345a <__errno>:
+
+// Dummy declaration for libm exp
+int *__errno(void) { return __dummy__errno__ptr__; }
+    8000345a:	00000517          	auipc	a0,0x0
+    8000345e:	51e53503          	ld	a0,1310(a0) # 80003978 <__dummy__errno__ptr__>
+    80003462:	8082                	ret
+
+Disassembly of section .text.startup:
+
+0000000080003464 <main>:
+#define MAX 256
+#define STEP 64
+#define VL 64
+// #define DL 32
+
+int main(void) {
+    80003464:	7119                	addi	sp,sp,-128
+  size_t m = VL;
+  size_t n = VL;
+
+  int8_t* B = (int8_t*)TCM_BASE;
+  int8_t* At = (int8_t*)(TCM_BASE + n * MAX);
+  int32_t C_init[m*n];
+    80003466:	77f1                	lui	a5,0xffffc
+int main(void) {
+    80003468:	f8a2                	sd	s0,112(sp)
+    8000346a:	f4a6                	sd	s1,104(sp)
+    8000346c:	f0ca                	sd	s2,96(sp)
+    8000346e:	ecce                	sd	s3,88(sp)
+    80003470:	e8d2                	sd	s4,80(sp)
+    80003472:	f862                	sd	s8,48(sp)
+    80003474:	fc86                	sd	ra,120(sp)
+    80003476:	e4d6                	sd	s5,72(sp)
+    80003478:	e0da                	sd	s6,64(sp)
+    8000347a:	fc5e                	sd	s7,56(sp)
+    8000347c:	f466                	sd	s9,40(sp)
+    8000347e:	f06a                	sd	s10,32(sp)
+    80003480:	ec6e                	sd	s11,24(sp)
+    80003482:	0100                	addi	s0,sp,128
+  int32_t C_init[m*n];
+    80003484:	913e                	add	sp,sp,a5
+    80003486:	890a                	mv	s2,sp
+  int32_t C_bme[m*n];
+    80003488:	913e                	add	sp,sp,a5
+    8000348a:	898a                	mv	s3,sp
+  // scalar copy of A, B to avoid D1 coherence delays
+  int32_t C_gold[m*n];
+    8000348c:	913e                	add	sp,sp,a5
+    8000348e:	8a0a                	mv	s4,sp
+  int8_t Ats[m*MAX];
+    80003490:	913e                	add	sp,sp,a5
+    80003492:	848a                	mv	s1,sp
+    for (size_t i = 0; i < s; i++) {
+    80003494:	6711                	lui	a4,0x4
+  int8_t Bs[MAX*n];
+    80003496:	913e                	add	sp,sp,a5
+    80003498:	8c0a                	mv	s8,sp
+    8000349a:	4785                	li	a5,1
+      d[i] = start + i;
+    8000349c:	70004637          	lui	a2,0x70004
+    for (size_t i = 0; i < s; i++) {
+    800034a0:	0705                	addi	a4,a4,1 # 4001 <buflen.1+0x3fc1>
+      d[i] = start + i;
+    800034a2:	00f606b3          	add	a3,a2,a5
+    800034a6:	fef68fa3          	sb	a5,-1(a3)
+    for (size_t i = 0; i < s; i++) {
+    800034aa:	0785                	addi	a5,a5,1 # ffffffffffffc001 <__global_pointer$+0xffffffff7fff7e89>
+    800034ac:	fee79be3          	bne	a5,a4,800034a2 <main+0x3e>
+    800034b0:	700007b7          	lui	a5,0x70000
+    800034b4:	700046b7          	lui	a3,0x70004
+      d[i] = start + i;
+    800034b8:	0027871b          	addiw	a4,a5,2 # 70000002 <buflen.1+0x6fffffc2>
+    800034bc:	00e78023          	sb	a4,0(a5)
+    for (size_t i = 0; i < s; i++) {
+    800034c0:	0785                	addi	a5,a5,1
+    800034c2:	fed79be3          	bne	a5,a3,800034b8 <main+0x54>
+    800034c6:	6711                	lui	a4,0x4
+    800034c8:	4785                	li	a5,1
+    800034ca:	0705                	addi	a4,a4,1 # 4001 <buflen.1+0x3fc1>
+      d[i] = start + i;
+    800034cc:	00f486b3          	add	a3,s1,a5
+    800034d0:	fef68fa3          	sb	a5,-1(a3) # 70003fff <buflen.1+0x70003fbf>
+    for (size_t i = 0; i < s; i++) {
+    800034d4:	0785                	addi	a5,a5,1
+    800034d6:	fee79be3          	bne	a5,a4,800034cc <main+0x68>
+    800034da:	6691                	lui	a3,0x4
+      d[i] = start + i;
+    800034dc:	4709                	li	a4,2
+    800034de:	96e2                	add	a3,a3,s8
+    for (size_t i = 0; i < s; i++) {
+    800034e0:	87e2                	mv	a5,s8
+      d[i] = start + i;
+    800034e2:	4187073b          	subw	a4,a4,s8
+    800034e6:	00f7063b          	addw	a2,a4,a5
+    800034ea:	00c78023          	sb	a2,0(a5)
+    for (size_t i = 0; i < s; i++) {
+    800034ee:	0785                	addi	a5,a5,1
+    800034f0:	fed79be3          	bne	a5,a3,800034e6 <main+0x82>
+  for (size_t i = 0; i < s; i++) {
+    800034f4:	6685                	lui	a3,0x1
+    for (size_t i = 0; i < s; i++) {
+    800034f6:	874a                	mv	a4,s2
+    800034f8:	4785                	li	a5,1
+  for (size_t i = 0; i < s; i++) {
+    800034fa:	0685                	addi	a3,a3,1 # 1001 <buflen.1+0xfc1>
+    d[i] = i + 1;
+    800034fc:	c31c                	sw	a5,0(a4)
+  for (size_t i = 0; i < s; i++) {
+    800034fe:	0785                	addi	a5,a5,1
+    80003500:	0711                	addi	a4,a4,4
+    80003502:	fed79de3          	bne	a5,a3,800034fc <main+0x98>
+  i8_init(B, MAX * n, 2);
+  i8_init(Ats, m * MAX, 1);
+  i8_init(Bs, MAX * n, 2);
+  i32_init(C_init, m * n);
+  
+  printf("i8 GEMM\nvlen = %d;\nwarmup cache:\ndim,ops,cycles\n", VL*8);
+    80003506:	20000593          	li	a1,512
+    8000350a:	00000517          	auipc	a0,0x0
+    8000350e:	1c650513          	addi	a0,a0,454 # 800036d0 <main+0x26c>
+    80003512:	be4ff0ef          	jal	800028f6 <printf>
+  int64_t cyclest1 = read_csr(mcycle);
+    80003516:	b00027f3          	csrr	a5,mcycle
+  i8_mm_bme_square(C_init, C_bme, At, B, m, n, MAX);
+    8000351a:	10000813          	li	a6,256
+    8000351e:	04000793          	li	a5,64
+    80003522:	04000713          	li	a4,64
+    80003526:	700006b7          	lui	a3,0x70000
+    8000352a:	70004637          	lui	a2,0x70004
+    8000352e:	85ce                	mv	a1,s3
+    80003530:	854a                	mv	a0,s2
+    80003532:	bedfe0ef          	jal	8000211e <i8_mm_bme_square>
+  asm volatile("fence");
+    80003536:	0ff0000f          	fence
+  int64_t cyclest2 = read_csr(mcycle);
+    8000353a:	b00027f3          	csrr	a5,mcycle
+    8000353e:	6d05                	lui	s10,0x1
+  int64_t cycles = cyclest2 - cyclest1;
+  int64_t ops = m * n * MAX;
+  for (size_t k = MIN; k <= MAX; k += STEP) {
+    80003540:	04000d93          	li	s11,64
+      for (size_t j = 0; j < N; j++) {
+    80003544:	04000b93          	li	s7,64
+  for (size_t k = MIN; k <= MAX; k += STEP) {
+    80003548:	6b05                	lui	s6,0x1
+    8000354a:	14000a93          	li	s5,320
+    for (size_t i = 0; i < M; i++) {
+    8000354e:	8e26                	mv	t3,s1
+    80003550:	01a48833          	add	a6,s1,s10
+    80003554:	8cd2                	mv	s9,s4
+        c_out[i*N+j] = c_in[i*N+j];
+    80003556:	8fd2                	mv	t6,s4
+    80003558:	8f4a                	mv	t5,s2
+    for (size_t i = 0; i < M; i++) {
+    8000355a:	4e81                	li	t4,0
+    for (size_t i = 0; i < s; i++) {
+    8000355c:	837e                	mv	t1,t6
+    8000355e:	88fa                	mv	a7,t5
+      for (size_t j = 0; j < N; j++) {
+    80003560:	4501                	li	a0,0
+        c_out[i*N+j] = c_in[i*N+j];
+    80003562:	0008a603          	lw	a2,0(a7)
+        for (size_t k = 0; k < K; k++) {
+    80003566:	00ac06b3          	add	a3,s8,a0
+        c_out[i*N+j] = c_in[i*N+j];
+    8000356a:	8772                	mv	a4,t3
+          c_out[i*N+j] += at[k*M+i] * b[k*N+j];
+    8000356c:	00070783          	lb	a5,0(a4)
+    80003570:	00068583          	lb	a1,0(a3) # 70000000 <buflen.1+0x6fffffc0>
+        for (size_t k = 0; k < K; k++) {
+    80003574:	04070713          	addi	a4,a4,64
+    80003578:	04068693          	addi	a3,a3,64
+          c_out[i*N+j] += at[k*M+i] * b[k*N+j];
+    8000357c:	02b787bb          	mulw	a5,a5,a1
+    80003580:	9e3d                	addw	a2,a2,a5
+        for (size_t k = 0; k < K; k++) {
+    80003582:	ff0715e3          	bne	a4,a6,8000356c <main+0x108>
+    80003586:	00c32023          	sw	a2,0(t1)
+      for (size_t j = 0; j < N; j++) {
+    8000358a:	0505                	addi	a0,a0,1
+    8000358c:	0891                	addi	a7,a7,4
+    8000358e:	0311                	addi	t1,t1,4
+    80003590:	fd7519e3          	bne	a0,s7,80003562 <main+0xfe>
+    for (size_t i = 0; i < M; i++) {
+    80003594:	0e85                	addi	t4,t4,1
+    80003596:	0e05                	addi	t3,t3,1
+    80003598:	00170813          	addi	a6,a4,1
+    8000359c:	100f0f13          	addi	t5,t5,256
+    800035a0:	100f8f93          	addi	t6,t6,256
+    800035a4:	fb7e9ce3          	bne	t4,s7,8000355c <main+0xf8>
+    i8_mm_scalar(C_init, C_gold, Ats, Bs, m, n, k);
+    
+    cyclest1 = read_csr(mcycle);
+    800035a8:	b00028f3          	csrr	a7,mcycle
+    i8_mm_bme_square(C_init, C_bme, At, B, m, n, k);
+    800035ac:	04000793          	li	a5,64
+    800035b0:	886e                	mv	a6,s11
+    800035b2:	04000713          	li	a4,64
+    800035b6:	700006b7          	lui	a3,0x70000
+    800035ba:	70004637          	lui	a2,0x70004
+    800035be:	85ce                	mv	a1,s3
+    800035c0:	854a                	mv	a0,s2
+    cyclest1 = read_csr(mcycle);
+    800035c2:	f9143423          	sd	a7,-120(s0)
+    i8_mm_bme_square(C_init, C_bme, At, B, m, n, k);
+    800035c6:	b59fe0ef          	jal	8000211e <i8_mm_bme_square>
+    asm volatile("fence");
+    800035ca:	0ff0000f          	fence
+    cyclest2 = read_csr(mcycle);
+    800035ce:	b0002373          	csrr	t1,mcycle
+    for (size_t i = 0; i < m; i++) {
+    800035d2:	f8843883          	ld	a7,-120(s0)
+    800035d6:	4581                	li	a1,0
+    800035d8:	884e                	mv	a6,s3
+    for (size_t i = 0; i < M; i++) {
+    800035da:	8566                	mv	a0,s9
+    800035dc:	87c2                	mv	a5,a6
+      for (size_t j = 0; j < n; j++) {
+    800035de:	4601                	li	a2,0
+    800035e0:	a031                	j	800035ec <main+0x188>
+    800035e2:	0605                	addi	a2,a2,1 # 70004001 <buflen.1+0x70003fc1>
+    800035e4:	0791                	addi	a5,a5,4
+    800035e6:	0511                	addi	a0,a0,4
+    800035e8:	03760a63          	beq	a2,s7,8000361c <main+0x1b8>
+        if (a[index] != b[index]) {
+    800035ec:	4394                	lw	a3,0(a5)
+    800035ee:	4118                	lw	a4,0(a0)
+    800035f0:	fee689e3          	beq	a3,a4,800035e2 <main+0x17e>
+          printf("DIVERGENCE at index (%ld, %ld): 0x%x != 0x%x\n", i, j, a[index], b[index]);
+    800035f4:	00000517          	auipc	a0,0x0
+    800035f8:	0a450513          	addi	a0,a0,164 # 80003698 <main+0x234>
+    800035fc:	afaff0ef          	jal	800028f6 <printf>
+  
+    // verify against reference
+    int r = 0;      
+    r = i32_compare(C_bme, C_gold, m, n);
+    if (r) {
+        printf("Failure in BME M, N, K = %ld %ld %ld\n", m, n, k);
+    80003600:	86ee                	mv	a3,s11
+    80003602:	04000613          	li	a2,64
+    80003606:	04000593          	li	a1,64
+    8000360a:	00000517          	auipc	a0,0x0
+    8000360e:	0fe50513          	addi	a0,a0,254 # 80003708 <main+0x2a4>
+    80003612:	ae4ff0ef          	jal	800028f6 <printf>
+        exit(1);
+    80003616:	4505                	li	a0,1
+    80003618:	a28ff0ef          	jal	80002840 <exit>
+    for (size_t i = 0; i < m; i++) {
+    8000361c:	0585                	addi	a1,a1,1
+    8000361e:	10080813          	addi	a6,a6,256
+    80003622:	100c8c93          	addi	s9,s9,256
+    80003626:	fac59ae3          	bne	a1,a2,800035da <main+0x176>
+    }
+
+    // compute metrics and print to csv
+    cycles = cyclest2 - cyclest1;
+    ops = m * n * k;
+    printf("%ld,%ld,%ld\n", k, ops, cycles);
+    8000362a:	00cd9613          	slli	a2,s11,0xc
+    8000362e:	85ee                	mv	a1,s11
+    80003630:	411306b3          	sub	a3,t1,a7
+    80003634:	00000517          	auipc	a0,0x0
+    80003638:	0fc50513          	addi	a0,a0,252 # 80003730 <main+0x2cc>
+  for (size_t k = MIN; k <= MAX; k += STEP) {
+    8000363c:	040d8d93          	addi	s11,s11,64
+    printf("%ld,%ld,%ld\n", k, ops, cycles);
+    80003640:	ab6ff0ef          	jal	800028f6 <printf>
+  for (size_t k = MIN; k <= MAX; k += STEP) {
+    80003644:	9d5a                	add	s10,s10,s6
+    80003646:	f15d94e3          	bne	s11,s5,8000354e <main+0xea>
+  }
+  printf("SUCCESS testing mmBME\n");
+    8000364a:	00000517          	auipc	a0,0x0
+    8000364e:	0f650513          	addi	a0,a0,246 # 80003740 <main+0x2dc>
+    80003652:	aa4ff0ef          	jal	800028f6 <printf>
+  return 0;
+    80003656:	f8040113          	addi	sp,s0,-128
+    8000365a:	70e6                	ld	ra,120(sp)
+    8000365c:	7446                	ld	s0,112(sp)
+    8000365e:	74a6                	ld	s1,104(sp)
+    80003660:	7906                	ld	s2,96(sp)
+    80003662:	69e6                	ld	s3,88(sp)
+    80003664:	6a46                	ld	s4,80(sp)
+    80003666:	6aa6                	ld	s5,72(sp)
+    80003668:	6b06                	ld	s6,64(sp)
+    8000366a:	7be2                	ld	s7,56(sp)
+    8000366c:	7c42                	ld	s8,48(sp)
+    8000366e:	7ca2                	ld	s9,40(sp)
+    80003670:	7d02                	ld	s10,32(sp)
+    80003672:	6de2                	ld	s11,24(sp)
+    80003674:	4501                	li	a0,0
+    80003676:	6109                	addi	sp,sp,128
+    80003678:	8082                	ret
+{
+    8000367a:	1141                	addi	sp,sp,-16
+  printstr("Implement main(), foo!\n");
+    8000367c:	00000517          	auipc	a0,0x0
+    80003680:	0fc50513          	addi	a0,a0,252 # 80003778 <main+0x314>
+{
+    80003684:	e406                	sd	ra,8(sp)
+  printstr("Implement main(), foo!\n");
+    80003686:	9d0ff0ef          	jal	80002856 <printstr>
+}
+    8000368a:	60a2                	ld	ra,8(sp)
+    8000368c:	557d                	li	a0,-1
+    8000368e:	0141                	addi	sp,sp,16
+    80003690:	8082                	ret

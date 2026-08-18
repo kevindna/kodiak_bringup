@@ -1,0 +1,2873 @@
+{
+    "ltx_root": {
+        "version": 4,
+        "minor": 0,
+        "ltx_data": [
+            {
+                "name": "EDA_PROBESET",
+                "active": true,
+                "debug_cores": [
+                    {
+                        "type": "XSDB_V3",
+                        "name": "dbg_hub",
+                        "spec": "labtools_xsdbm_v3",
+                        "clk_input_freq_hz": "125000003"
+                    },
+                    {
+                        "type": "ILA_V3",
+                        "name": "UDPTSIStreamMuxShim/mac/uart_debug_ila",
+                        "spec": "labtools_ila_v6",
+                        "ipName": "ila",
+                        "core_location": {
+                            "user_chain": 1,
+                            "slave_index": 0,
+                            "bscan_switch_index": 0
+                        },
+                        "uuid": "74777D7BFB3F59F3B89A5B1BB4C36B27",
+                        "pins": [
+                            {
+                                "name": "probe0",
+                                "id": 0,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "UDPTSIStreamMuxShim/mac/uart_rx",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe1",
+                                "id": 1,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 1,
+                                "nets": [
+                                    {
+                                        "name": "UDPTSIStreamMuxShim/mac/uart_rx_valid",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe2",
+                                "id": 2,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 7,
+                                "portIndex": 2,
+                                "nets": [
+                                    {
+                                        "name": "UDPTSIStreamMuxShim/mac/uart_rx_data",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_rx_data[7]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_rx_data[6]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_rx_data[5]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_rx_data[4]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_rx_data[3]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_rx_data[2]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_rx_data[1]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_rx_data[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe3",
+                                "id": 3,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 3,
+                                "nets": [
+                                    {
+                                        "name": "UDPTSIStreamMuxShim/mac/uart_tx",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe4",
+                                "id": 4,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 4,
+                                "nets": [
+                                    {
+                                        "name": "UDPTSIStreamMuxShim/mac/uart_tx_valid_reg",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe5",
+                                "id": 5,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 5,
+                                "nets": [
+                                    {
+                                        "name": "UDPTSIStreamMuxShim/mac/uart_tx_ready",
+                                        "isBus": false,
+                                        "parentNetId": 12
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe6",
+                                "id": 6,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 7,
+                                "portIndex": 6,
+                                "nets": [
+                                    {
+                                        "name": "UDPTSIStreamMuxShim/mac/uart_tx_data_reg",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_tx_data_reg[7]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_tx_data_reg[6]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_tx_data_reg[5]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_tx_data_reg[4]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_tx_data_reg[3]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_tx_data_reg[2]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_tx_data_reg[1]"
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_tx_data_reg[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe7",
+                                "id": 7,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 2,
+                                "portIndex": 7,
+                                "nets": [
+                                    {
+                                        "name": "UDPTSIStreamMuxShim/mac/uart_state_reg",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_state_reg[2]",
+                                                "parentNetId": 21
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_state_reg[1]",
+                                                "parentNetId": 22
+                                            },
+                                            {
+                                                "name": "UDPTSIStreamMuxShim/mac/uart_state_reg[0]",
+                                                "parentNetId": 23
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "ILA_V3",
+                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/tsi_to_tilelink_ila",
+                        "spec": "labtools_ila_v6",
+                        "ipName": "ila",
+                        "core_location": {
+                            "user_chain": 1,
+                            "slave_index": 1,
+                            "bscan_switch_index": 0
+                        },
+                        "uuid": "DEA87BAAE1E354D0A261EA6FDA391167",
+                        "pins": [
+                            {
+                                "name": "probe0",
+                                "id": 8,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 3,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/state",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/state[3]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/state[2]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/state[1]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/state[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe1",
+                                "id": 9,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 63,
+                                "portIndex": 1,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/len",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[63]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[62]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[61]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[60]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[59]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[58]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[57]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[56]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[55]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[54]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[53]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[52]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[51]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[50]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[49]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[48]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[47]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[46]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[45]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[44]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[43]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[42]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[41]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[40]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[39]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[38]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[37]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[36]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[35]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[34]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[33]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[32]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[31]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[30]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[29]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[28]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[27]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[26]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[25]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[24]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[23]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[22]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[21]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[20]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[19]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[18]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[17]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[16]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[15]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[14]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[13]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[12]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[11]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[10]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[9]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[8]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[7]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[6]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[5]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[4]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[3]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[2]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[1]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/len[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe2",
+                                "id": 10,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 2,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_valid",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe3",
+                                "id": 11,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 3,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_ready",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe4",
+                                "id": 12,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 31,
+                                "portIndex": 4,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[31]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[30]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[29]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[28]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[27]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[26]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[25]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[24]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[23]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[22]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[21]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[20]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[19]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[18]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[17]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[16]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[15]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[14]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[13]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[12]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[11]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[10]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[9]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[8]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[7]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[6]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[5]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[4]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[3]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[2]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[1]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe5",
+                                "id": 13,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 5,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_valid",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe6",
+                                "id": 14,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 6,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_ready",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe7",
+                                "id": 15,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 31,
+                                "portIndex": 7,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[31]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[30]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[29]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[28]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[27]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[26]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[25]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[24]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[23]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[22]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[21]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[20]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[19]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[18]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[17]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[16]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[15]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[14]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[13]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[12]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[11]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[10]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[9]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[8]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[7]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[6]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[5]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[4]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[3]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[2]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[1]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe8",
+                                "id": 16,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 8,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_valid",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe9",
+                                "id": 17,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 9,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_ready",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe10",
+                                "id": 18,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 63,
+                                "portIndex": 10,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[63]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[62]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[61]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[60]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[59]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[58]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[57]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[56]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[55]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[54]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[53]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[52]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[51]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[50]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[49]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[48]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[47]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[46]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[45]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[44]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[43]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[42]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[41]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[40]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[39]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[38]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[37]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[36]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[35]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[34]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[33]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[32]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[31]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[30]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[29]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[28]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[27]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[26]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[25]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[24]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[23]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[22]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[21]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[20]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[19]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[18]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[17]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[16]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[15]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[14]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[13]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[12]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[11]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[10]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[9]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[8]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[7]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[6]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[5]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[4]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[3]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[2]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[1]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe10",
+                                "id": 19,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 64,
+                                "rightIndex": 71,
+                                "portIndex": 10,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask[7]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask[6]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask[5]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask[4]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask[3]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask[2]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask[1]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe10",
+                                "id": 20,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 72,
+                                "rightIndex": 108,
+                                "portIndex": 10,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[36]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[35]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[34]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[33]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[32]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[31]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[30]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[29]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[28]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[27]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[26]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[25]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[24]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[23]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[22]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[21]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[20]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[19]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[18]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[17]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[16]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[15]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[14]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[13]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[12]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[11]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[10]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[9]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[8]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[7]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[6]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[5]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[4]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[3]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[2]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[1]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe10",
+                                "id": 21,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 109,
+                                "rightIndex": 111,
+                                "portIndex": 10,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_size",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_size[2]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_size[1]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_size[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe10",
+                                "id": 22,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 112,
+                                "rightIndex": 114,
+                                "portIndex": 10,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_opcode",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_opcode[2]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_opcode[1]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_a_bits_opcode[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe11",
+                                "id": 23,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 11,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_valid",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe12",
+                                "id": 24,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 12,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_ready",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe13",
+                                "id": 25,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 63,
+                                "portIndex": 13,
+                                "nets": [
+                                    {
+                                        "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[63]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[62]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[61]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[60]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[59]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[58]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[57]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[56]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[55]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[54]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[53]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[52]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[51]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[50]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[49]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[48]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[47]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[46]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[45]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[44]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[43]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[42]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[41]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[40]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[39]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[38]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[37]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[36]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[35]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[34]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[33]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[32]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[31]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[30]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[29]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[28]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[27]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[26]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[25]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[24]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[23]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[22]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[21]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[20]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[19]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[18]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[17]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[16]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[15]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[14]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[13]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[12]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[11]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[10]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[9]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[8]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[7]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[6]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[5]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[4]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[3]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[2]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[1]"
+                                            },
+                                            {
+                                                "name": "chiptop0/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "ILA_V3",
+                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/tsi_to_tilelink_ila",
+                        "spec": "labtools_ila_v6",
+                        "ipName": "ila",
+                        "core_location": {
+                            "user_chain": 1,
+                            "slave_index": 2,
+                            "bscan_switch_index": 0
+                        },
+                        "uuid": "72C42655A7DA5557BBF7FBB187D8B533",
+                        "pins": [
+                            {
+                                "name": "probe0",
+                                "id": 26,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 3,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/state",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/state[3]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/state[2]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/state[1]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/state[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe1",
+                                "id": 27,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 63,
+                                "portIndex": 1,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/len",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[63]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[62]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[61]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[60]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[59]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[58]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[57]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[56]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[55]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[54]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[53]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[52]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[51]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[50]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[49]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[48]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[47]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[46]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[45]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[44]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[43]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[42]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[41]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[40]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[39]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[38]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[37]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[36]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[35]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[34]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[33]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[32]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[31]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[30]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[29]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[28]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[27]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[26]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[25]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[24]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[23]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[22]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[21]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[20]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[19]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[18]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[17]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[16]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[15]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[14]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[13]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[12]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[11]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[10]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[9]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[8]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[7]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[6]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[5]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[4]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[3]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[2]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[1]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/len[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe2",
+                                "id": 28,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 2,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_valid",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe3",
+                                "id": 29,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 3,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_ready",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe4",
+                                "id": 30,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 31,
+                                "portIndex": 4,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[31]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[30]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[29]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[28]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[27]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[26]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[25]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[24]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[23]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[22]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[21]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[20]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[19]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[18]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[17]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[16]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[15]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[14]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[13]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[12]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[11]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[10]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[9]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[8]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[7]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[6]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[5]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[4]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[3]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[2]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[1]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_in_bits[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe5",
+                                "id": 31,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 5,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_valid",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe6",
+                                "id": 32,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 6,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_ready",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe7",
+                                "id": 33,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 31,
+                                "portIndex": 7,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[31]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[30]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[29]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[28]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[27]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[26]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[25]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[24]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[23]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[22]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[21]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[20]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[19]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[18]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[17]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[16]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[15]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[14]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[13]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[12]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[11]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[10]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[9]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[8]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[7]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[6]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[5]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[4]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[3]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[2]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[1]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/io_tsi_out_bits[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe8",
+                                "id": 34,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 8,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_valid",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe9",
+                                "id": 35,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 9,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_ready",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe10",
+                                "id": 36,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 63,
+                                "portIndex": 10,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[63]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[62]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[61]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[60]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[59]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[58]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[57]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[56]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[55]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[54]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[53]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[52]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[51]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[50]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[49]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[48]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[47]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[46]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[45]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[44]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[43]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[42]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[41]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[40]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[39]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[38]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[37]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[36]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[35]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[34]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[33]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[32]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[31]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[30]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[29]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[28]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[27]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[26]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[25]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[24]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[23]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[22]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[21]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[20]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[19]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[18]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[17]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[16]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[15]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[14]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[13]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[12]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[11]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[10]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[9]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[8]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[7]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[6]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[5]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[4]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[3]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[2]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[1]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_data[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe10",
+                                "id": 37,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 64,
+                                "rightIndex": 71,
+                                "portIndex": 10,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask[7]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask[6]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask[5]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask[4]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask[3]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask[2]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask[1]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_mask[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe10",
+                                "id": 38,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 72,
+                                "rightIndex": 108,
+                                "portIndex": 10,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[36]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[35]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[34]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[33]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[32]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[31]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[30]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[29]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[28]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[27]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[26]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[25]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[24]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[23]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[22]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[21]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[20]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[19]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[18]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[17]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[16]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[15]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[14]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[13]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[12]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[11]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[10]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[9]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[8]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[7]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[6]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[5]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[4]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[3]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[2]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[1]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_address[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe10",
+                                "id": 39,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 109,
+                                "rightIndex": 111,
+                                "portIndex": 10,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_size",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_size[2]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_size[1]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_size[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe10",
+                                "id": 40,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 112,
+                                "rightIndex": 114,
+                                "portIndex": 10,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_opcode",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_opcode[2]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_opcode[1]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_a_bits_opcode[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe11",
+                                "id": 41,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 11,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_valid",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe12",
+                                "id": 42,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 12,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_ready",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe13",
+                                "id": 43,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 63,
+                                "portIndex": 13,
+                                "nets": [
+                                    {
+                                        "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[63]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[62]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[61]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[60]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[59]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[58]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[57]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[56]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[55]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[54]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[53]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[52]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[51]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[50]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[49]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[48]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[47]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[46]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[45]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[44]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[43]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[42]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[41]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[40]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[39]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[38]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[37]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[36]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[35]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[34]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[33]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[32]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[31]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[30]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[29]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[28]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[27]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[26]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[25]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[24]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[23]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[22]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[21]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[20]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[19]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[18]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[17]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[16]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[15]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[14]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[13]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[12]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[11]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[10]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[9]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[8]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[7]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[6]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[5]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[4]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[3]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[2]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[1]"
+                                            },
+                                            {
+                                                "name": "chiptop1/system/udpTsiDomain/tsi2tl/auto_out_d_bits_data[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "parent_nets": [
+                    {
+                        "id": 12,
+                        "name": "UDPTSIStreamMuxShim/mac/u_uart_tx/ready",
+                        "state_reg": [
+                            {
+                                "name": "UDPTSIStreamMuxShim/mac/u_uart_tx/FSM_onehot_state_reg_reg[0]",
+                                "states": [
+                                    {
+                                        "name": "iSTATE",
+                                        "val": "1000"
+                                    },
+                                    {
+                                        "name": "ST_IDLE",
+                                        "val": "0001"
+                                    },
+                                    {
+                                        "name": "ST_START",
+                                        "val": "0010"
+                                    },
+                                    {
+                                        "name": "ST_DATA",
+                                        "val": "0100"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "id": 21,
+                        "name": "UDPTSIStreamMuxShim/mac/uart_state_reg[2]",
+                        "state_reg": [
+                            {
+                                "name": "UDPTSIStreamMuxShim/mac/uart_state_reg_reg[2]",
+                                "states": [
+                                    {
+                                        "name": "UART_ST_ADDR",
+                                        "val": "000"
+                                    },
+                                    {
+                                        "name": "UART_ST_IDELAY_VAL",
+                                        "val": "001"
+                                    },
+                                    {
+                                        "name": "UART_ST_MDIO_OP",
+                                        "val": "010"
+                                    },
+                                    {
+                                        "name": "UART_ST_MDIO_REG",
+                                        "val": "011"
+                                    },
+                                    {
+                                        "name": "UART_ST_MDIO_DATAH",
+                                        "val": "100"
+                                    },
+                                    {
+                                        "name": "UART_ST_MDIO_DATAL",
+                                        "val": "101"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "id": 22,
+                        "name": "UDPTSIStreamMuxShim/mac/uart_state_reg[1]",
+                        "state_reg": [
+                            {
+                                "name": "UDPTSIStreamMuxShim/mac/uart_state_reg_reg[1]",
+                                "states": [
+                                    {
+                                        "name": "UART_ST_ADDR",
+                                        "val": "000"
+                                    },
+                                    {
+                                        "name": "UART_ST_IDELAY_VAL",
+                                        "val": "001"
+                                    },
+                                    {
+                                        "name": "UART_ST_MDIO_OP",
+                                        "val": "010"
+                                    },
+                                    {
+                                        "name": "UART_ST_MDIO_REG",
+                                        "val": "011"
+                                    },
+                                    {
+                                        "name": "UART_ST_MDIO_DATAH",
+                                        "val": "100"
+                                    },
+                                    {
+                                        "name": "UART_ST_MDIO_DATAL",
+                                        "val": "101"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "id": 23,
+                        "name": "UDPTSIStreamMuxShim/mac/uart_state_reg[0]",
+                        "state_reg": [
+                            {
+                                "name": "UDPTSIStreamMuxShim/mac/uart_state_reg_reg[0]",
+                                "states": [
+                                    {
+                                        "name": "UART_ST_ADDR",
+                                        "val": "000"
+                                    },
+                                    {
+                                        "name": "UART_ST_IDELAY_VAL",
+                                        "val": "001"
+                                    },
+                                    {
+                                        "name": "UART_ST_MDIO_OP",
+                                        "val": "010"
+                                    },
+                                    {
+                                        "name": "UART_ST_MDIO_REG",
+                                        "val": "011"
+                                    },
+                                    {
+                                        "name": "UART_ST_MDIO_DATAH",
+                                        "val": "100"
+                                    },
+                                    {
+                                        "name": "UART_ST_MDIO_DATAL",
+                                        "val": "101"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}
